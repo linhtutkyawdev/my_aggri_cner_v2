@@ -1,0 +1,993 @@
+{
+    "benchmark_metadata": {
+        "corpus_sentences": 53336,
+        "test_sentences": 5334,
+        "evaluation_fold": 0,
+        "evaluation_device": "NVIDIA T4 (Google Colab)",
+        "benchmark_suites_count": 11
+    },
+    "suite1_standard_cner": {
+        "mT5-Native-SP (Champion)": {
+            "precision": 98.23418225228811,
+            "recall": 98.24884334112731,
+            "f1": 98.24151224972019,
+            "accuracy": 99.1325901494722,
+            "gold_count": 20101,
+            "pred_count": 20104,
+            "correct_count": 19749
+        },
+        "mT5-Continuous (Word-Split)": {
+            "precision": 94.04887881078358,
+            "recall": 92.85110193522709,
+            "f1": 93.44615230561259,
+            "accuracy": 96.80220903660346,
+            "gold_count": 20101,
+            "pred_count": 19845,
+            "correct_count": 18664
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "precision": 93.9447324709317,
+            "recall": 92.85110193522709,
+            "f1": 93.39471577261807,
+            "accuracy": 96.7684615481009,
+            "gold_count": 20101,
+            "pred_count": 19867,
+            "correct_count": 18664
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "precision": 94.94124676359291,
+            "recall": 94.86095219143326,
+            "f1": 94.90108249346771,
+            "accuracy": 97.36569056951811,
+            "gold_count": 20101,
+            "pred_count": 20084,
+            "correct_count": 19068
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "precision": 93.55063102454537,
+            "recall": 93.66698174220188,
+            "f1": 93.6087702289507,
+            "accuracy": 97.12935208669587,
+            "gold_count": 20101,
+            "pred_count": 20126,
+            "correct_count": 18828
+        }
+    },
+    "suite2_conceptual_vs_linguistic": {
+        "mT5-Native-SP (Champion)": {
+            "concept_metrics": {
+                "precision": 98.20048234493846,
+                "recall": 98.27340800792128,
+                "f1": 98.23693164243737,
+                "accuracy": 0.0,
+                "gold_count": 16159,
+                "pred_count": 16171,
+                "correct_count": 15880
+            },
+            "non_concept_metrics": {
+                "precision": 98.37274345283498,
+                "recall": 98.14814814814815,
+                "f1": 98.26031746031745,
+                "accuracy": 0.0,
+                "gold_count": 3942,
+                "pred_count": 3933,
+                "correct_count": 3869
+            },
+            "concept_gap": -0.023385817880082982
+        },
+        "mT5-Continuous (Word-Split)": {
+            "concept_metrics": {
+                "precision": 94.52792386676684,
+                "recall": 93.43399962868989,
+                "f1": 93.97777846939093,
+                "accuracy": 0.0,
+                "gold_count": 16159,
+                "pred_count": 15972,
+                "correct_count": 15098
+            },
+            "non_concept_metrics": {
+                "precision": 92.07332816937775,
+                "recall": 90.46169457128362,
+                "f1": 91.26039667306462,
+                "accuracy": 0.0,
+                "gold_count": 3942,
+                "pred_count": 3873,
+                "correct_count": 3566
+            },
+            "concept_gap": 2.7173817963263076
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "concept_metrics": {
+                "precision": 94.33125,
+                "recall": 93.40305711987128,
+                "f1": 93.86485898193351,
+                "accuracy": 0.0,
+                "gold_count": 16159,
+                "pred_count": 16000,
+                "correct_count": 15093
+            },
+            "non_concept_metrics": {
+                "precision": 92.34548745797775,
+                "recall": 90.58853373921866,
+                "f1": 91.4585734409015,
+                "accuracy": 0.0,
+                "gold_count": 3942,
+                "pred_count": 3867,
+                "correct_count": 3571
+            },
+            "concept_gap": 2.4062855410320054
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "concept_metrics": {
+                "precision": 95.68885304881832,
+                "recall": 95.46382820719104,
+                "f1": 95.57620817843865,
+                "accuracy": 0.0,
+                "gold_count": 16159,
+                "pred_count": 16121,
+                "correct_count": 15426
+            },
+            "non_concept_metrics": {
+                "precision": 91.9000757002271,
+                "recall": 92.3896499238965,
+                "f1": 92.14421252371916,
+                "accuracy": 0.0,
+                "gold_count": 3942,
+                "pred_count": 3963,
+                "correct_count": 3642
+            },
+            "concept_gap": 3.4319956547194863
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "concept_metrics": {
+                "precision": 94.12819086470115,
+                "recall": 94.24469335973761,
+                "f1": 94.1864060857196,
+                "accuracy": 0.0,
+                "gold_count": 16159,
+                "pred_count": 16179,
+                "correct_count": 15229
+            },
+            "non_concept_metrics": {
+                "precision": 91.18317709652901,
+                "recall": 91.298833079655,
+                "f1": 91.24096843706425,
+                "accuracy": 0.0,
+                "gold_count": 3942,
+                "pred_count": 3947,
+                "correct_count": 3599
+            },
+            "concept_gap": 2.945437648655343
+        }
+    },
+    "suite3_zero_tool_dependency": {
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "tool": "Pyidaungsu Word Dict",
+            "dependency": "High (Dictionary OOV)",
+            "f1_delta": -3.340429756252476
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "tool": "Rule Syllable Breaker",
+            "dependency": "Medium (Regex Grammar)",
+            "f1_delta": -4.632742020769484
+        },
+        "mT5-Continuous (Word-Split)": {
+            "tool": "Boundary-Stripped Dict",
+            "dependency": "High (Cascading Split)",
+            "f1_delta": -4.795359944107602
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "tool": "Boundary-Stripped Rule",
+            "dependency": "Medium (Syllable Grammar)",
+            "f1_delta": -4.846796477102117
+        },
+        "mT5-Native-SP (Champion)": {
+            "tool": "None (Direct Raw Text)",
+            "dependency": "Zero (Pure End-to-End)",
+            "f1_delta": 0.0
+        }
+    },
+    "suite4_compound_splitting": {
+        "mT5-Native-SP (Champion)": {
+            "total_compounds": 246,
+            "split_accuracy": 98.78048780487805,
+            "merger_error_rate": 0.0
+        },
+        "mT5-Continuous (Word-Split)": {
+            "total_compounds": 246,
+            "split_accuracy": 87.39837398373984,
+            "merger_error_rate": 4.0650406504065035
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "total_compounds": 246,
+            "split_accuracy": 87.8048780487805,
+            "merger_error_rate": 4.471544715447155
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "total_compounds": 246,
+            "split_accuracy": 95.9349593495935,
+            "merger_error_rate": 0.0
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "total_compounds": 246,
+            "split_accuracy": 90.2439024390244,
+            "merger_error_rate": 3.2520325203252036
+        }
+    },
+    "suite5_class_imbalance": {},
+    "suite6_semantic_disambiguation": {
+        "QTY_vs_COUNT": {
+            "mT5-Native-SP (Champion)": {
+                "QTY": {
+                    "p": 98.18435754189943,
+                    "r": 96.16963064295486,
+                    "f1": 97.16655148583274,
+                    "gold": 731,
+                    "pred": 716,
+                    "correct": 703
+                },
+                "COUNT": {
+                    "p": 96.58886894075404,
+                    "r": 99.2619926199262,
+                    "f1": 97.90718835304823,
+                    "gold": 542,
+                    "pred": 557,
+                    "correct": 538
+                },
+                "macro_f1": 97.53686991944048
+            },
+            "mT5-Continuous (Word-Split)": {
+                "QTY": {
+                    "p": 96.105702364395,
+                    "r": 94.52804377564979,
+                    "f1": 95.3103448275862,
+                    "gold": 731,
+                    "pred": 719,
+                    "correct": 691
+                },
+                "COUNT": {
+                    "p": 91.65154264972777,
+                    "r": 93.17343173431735,
+                    "f1": 92.40622140896616,
+                    "gold": 542,
+                    "pred": 551,
+                    "correct": 505
+                },
+                "macro_f1": 93.85828311827618
+            },
+            "mT5-Continuous (Syllable-Split)": {
+                "QTY": {
+                    "p": 96.35854341736695,
+                    "r": 94.11764705882352,
+                    "f1": 95.22491349480968,
+                    "gold": 731,
+                    "pred": 714,
+                    "correct": 688
+                },
+                "COUNT": {
+                    "p": 91.75627240143369,
+                    "r": 94.4649446494465,
+                    "f1": 93.0909090909091,
+                    "gold": 542,
+                    "pred": 558,
+                    "correct": 512
+                },
+                "macro_f1": 94.15791129285938
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "QTY": {
+                    "p": 96.49859943977592,
+                    "r": 94.25444596443229,
+                    "f1": 95.36332179930798,
+                    "gold": 731,
+                    "pred": 714,
+                    "correct": 689
+                },
+                "COUNT": {
+                    "p": 90.46793760831889,
+                    "r": 96.30996309963099,
+                    "f1": 93.2975871313673,
+                    "gold": 542,
+                    "pred": 577,
+                    "correct": 522
+                },
+                "macro_f1": 94.33045446533764
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "QTY": {
+                    "p": 95.96100278551532,
+                    "r": 94.25444596443229,
+                    "f1": 95.1000690131125,
+                    "gold": 731,
+                    "pred": 718,
+                    "correct": 689
+                },
+                "COUNT": {
+                    "p": 91.78571428571428,
+                    "r": 94.8339483394834,
+                    "f1": 93.28493647912885,
+                    "gold": 542,
+                    "pred": 560,
+                    "correct": 514
+                },
+                "macro_f1": 94.19250274612068
+            }
+        },
+        "TIME_vs_PERIOD": {
+            "mT5-Native-SP (Champion)": {
+                "TIME": {
+                    "p": 97.93103448275862,
+                    "r": 98.61111111111111,
+                    "f1": 98.26989619377161,
+                    "gold": 288,
+                    "pred": 290,
+                    "correct": 284
+                },
+                "PERIOD": {
+                    "p": 99.49302915082383,
+                    "r": 99.74587039390089,
+                    "f1": 99.61928934010153,
+                    "gold": 787,
+                    "pred": 789,
+                    "correct": 785
+                },
+                "macro_f1": 98.94459276693658
+            },
+            "mT5-Continuous (Word-Split)": {
+                "TIME": {
+                    "p": 72.0,
+                    "r": 68.75,
+                    "f1": 70.33747779751332,
+                    "gold": 288,
+                    "pred": 275,
+                    "correct": 198
+                },
+                "PERIOD": {
+                    "p": 97.36842105263158,
+                    "r": 98.72935196950444,
+                    "f1": 98.04416403785488,
+                    "gold": 787,
+                    "pred": 798,
+                    "correct": 777
+                },
+                "macro_f1": 84.1908209176841
+            },
+            "mT5-Continuous (Syllable-Split)": {
+                "TIME": {
+                    "p": 73.43173431734317,
+                    "r": 69.09722222222221,
+                    "f1": 71.19856887298747,
+                    "gold": 288,
+                    "pred": 271,
+                    "correct": 199
+                },
+                "PERIOD": {
+                    "p": 97.73584905660377,
+                    "r": 98.72935196950444,
+                    "f1": 98.2300884955752,
+                    "gold": 787,
+                    "pred": 795,
+                    "correct": 777
+                },
+                "macro_f1": 84.71432868428133
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "TIME": {
+                    "p": 70.13888888888889,
+                    "r": 70.13888888888889,
+                    "f1": 70.13888888888889,
+                    "gold": 288,
+                    "pred": 288,
+                    "correct": 202
+                },
+                "PERIOD": {
+                    "p": 97.97724399494311,
+                    "r": 98.47522236340534,
+                    "f1": 98.2256020278834,
+                    "gold": 787,
+                    "pred": 791,
+                    "correct": 775
+                },
+                "macro_f1": 84.18224545838615
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "TIME": {
+                    "p": 68.18181818181817,
+                    "r": 67.70833333333334,
+                    "f1": 67.94425087108014,
+                    "gold": 288,
+                    "pred": 286,
+                    "correct": 195
+                },
+                "PERIOD": {
+                    "p": 98.47328244274809,
+                    "r": 98.34815756035579,
+                    "f1": 98.41068022886205,
+                    "gold": 787,
+                    "pred": 786,
+                    "correct": 774
+                },
+                "macro_f1": 83.17746554997109
+            }
+        },
+        "CROP_vs_VAR": {
+            "mT5-Native-SP (Champion)": {
+                "CROP": {
+                    "p": 98.71987951807229,
+                    "r": 99.7210953346856,
+                    "f1": 99.21796165489404,
+                    "gold": 3944,
+                    "pred": 3984,
+                    "correct": 3933
+                },
+                "VAR": {
+                    "p": 92.11618257261411,
+                    "r": 90.98360655737704,
+                    "f1": 91.5463917525773,
+                    "gold": 244,
+                    "pred": 241,
+                    "correct": 222
+                },
+                "macro_f1": 95.38217670373567
+            },
+            "mT5-Continuous (Word-Split)": {
+                "CROP": {
+                    "p": 96.90904484418546,
+                    "r": 96.98275862068965,
+                    "f1": 96.94588772018754,
+                    "gold": 3944,
+                    "pred": 3947,
+                    "correct": 3825
+                },
+                "VAR": {
+                    "p": 83.47826086956522,
+                    "r": 78.68852459016394,
+                    "f1": 81.01265822784809,
+                    "gold": 244,
+                    "pred": 230,
+                    "correct": 192
+                },
+                "macro_f1": 88.97927297401782
+            },
+            "mT5-Continuous (Syllable-Split)": {
+                "CROP": {
+                    "p": 96.90904484418546,
+                    "r": 96.98275862068965,
+                    "f1": 96.94588772018754,
+                    "gold": 3944,
+                    "pred": 3947,
+                    "correct": 3825
+                },
+                "VAR": {
+                    "p": 82.68398268398268,
+                    "r": 78.27868852459017,
+                    "f1": 80.42105263157896,
+                    "gold": 244,
+                    "pred": 231,
+                    "correct": 191
+                },
+                "macro_f1": 88.68347017588326
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "CROP": {
+                    "p": 98.33080424886191,
+                    "r": 98.58012170385395,
+                    "f1": 98.45530514054191,
+                    "gold": 3944,
+                    "pred": 3954,
+                    "correct": 3888
+                },
+                "VAR": {
+                    "p": 88.46153846153845,
+                    "r": 84.8360655737705,
+                    "f1": 86.61087866108787,
+                    "gold": 244,
+                    "pred": 234,
+                    "correct": 207
+                },
+                "macro_f1": 92.5330919008149
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "CROP": {
+                    "p": 96.875,
+                    "r": 97.46450304259635,
+                    "f1": 97.16885743174925,
+                    "gold": 3944,
+                    "pred": 3968,
+                    "correct": 3844
+                },
+                "VAR": {
+                    "p": 85.71428571428571,
+                    "r": 81.14754098360656,
+                    "f1": 83.36842105263158,
+                    "gold": 244,
+                    "pred": 231,
+                    "correct": 198
+                },
+                "macro_f1": 90.2686392421904
+            }
+        },
+        "WEATHER_vs_TEMP": {
+            "mT5-Native-SP (Champion)": {
+                "WEATHER": {
+                    "p": 98.5781990521327,
+                    "r": 98.5781990521327,
+                    "f1": 98.5781990521327,
+                    "gold": 211,
+                    "pred": 211,
+                    "correct": 208
+                },
+                "TEMP": {
+                    "p": 100.0,
+                    "r": 100.0,
+                    "f1": 100.0,
+                    "gold": 33,
+                    "pred": 33,
+                    "correct": 33
+                },
+                "macro_f1": 99.28909952606635
+            },
+            "mT5-Continuous (Word-Split)": {
+                "WEATHER": {
+                    "p": 77.94871794871796,
+                    "r": 72.03791469194313,
+                    "f1": 74.87684729064041,
+                    "gold": 211,
+                    "pred": 195,
+                    "correct": 152
+                },
+                "TEMP": {
+                    "p": 100.0,
+                    "r": 100.0,
+                    "f1": 100.0,
+                    "gold": 33,
+                    "pred": 33,
+                    "correct": 33
+                },
+                "macro_f1": 87.4384236453202
+            },
+            "mT5-Continuous (Syllable-Split)": {
+                "WEATHER": {
+                    "p": 78.06122448979592,
+                    "r": 72.51184834123224,
+                    "f1": 75.1842751842752,
+                    "gold": 211,
+                    "pred": 196,
+                    "correct": 153
+                },
+                "TEMP": {
+                    "p": 100.0,
+                    "r": 100.0,
+                    "f1": 100.0,
+                    "gold": 33,
+                    "pred": 33,
+                    "correct": 33
+                },
+                "macro_f1": 87.59213759213759
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "WEATHER": {
+                    "p": 85.23809523809524,
+                    "r": 84.83412322274881,
+                    "f1": 85.03562945368172,
+                    "gold": 211,
+                    "pred": 210,
+                    "correct": 179
+                },
+                "TEMP": {
+                    "p": 93.93939393939394,
+                    "r": 93.93939393939394,
+                    "f1": 93.93939393939394,
+                    "gold": 33,
+                    "pred": 33,
+                    "correct": 31
+                },
+                "macro_f1": 89.48751169653784
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "WEATHER": {
+                    "p": 73.33333333333333,
+                    "r": 78.19905213270142,
+                    "f1": 75.6880733944954,
+                    "gold": 211,
+                    "pred": 225,
+                    "correct": 165
+                },
+                "TEMP": {
+                    "p": 100.0,
+                    "r": 100.0,
+                    "f1": 100.0,
+                    "gold": 33,
+                    "pred": 33,
+                    "correct": 33
+                },
+                "macro_f1": 87.8440366972477
+            }
+        },
+        "FUNG_vs_NUT": {
+            "mT5-Native-SP (Champion)": {
+                "FUNG": {
+                    "p": 96.40625,
+                    "r": 94.48698315467074,
+                    "f1": 95.43696829079659,
+                    "gold": 653,
+                    "pred": 640,
+                    "correct": 617
+                },
+                "NUT": {
+                    "p": 95.4177897574124,
+                    "r": 93.15789473684211,
+                    "f1": 94.27430093209054,
+                    "gold": 380,
+                    "pred": 371,
+                    "correct": 354
+                },
+                "macro_f1": 94.85563461144356
+            },
+            "mT5-Continuous (Word-Split)": {
+                "FUNG": {
+                    "p": 95.76138147566719,
+                    "r": 93.41500765696784,
+                    "f1": 94.5736434108527,
+                    "gold": 653,
+                    "pred": 637,
+                    "correct": 610
+                },
+                "NUT": {
+                    "p": 93.15068493150685,
+                    "r": 89.47368421052632,
+                    "f1": 91.27516778523488,
+                    "gold": 380,
+                    "pred": 365,
+                    "correct": 340
+                },
+                "macro_f1": 92.92440559804379
+            },
+            "mT5-Continuous (Syllable-Split)": {
+                "FUNG": {
+                    "p": 95.87301587301587,
+                    "r": 92.49617151607963,
+                    "f1": 94.15432579890881,
+                    "gold": 653,
+                    "pred": 630,
+                    "correct": 604
+                },
+                "NUT": {
+                    "p": 93.13186813186813,
+                    "r": 89.21052631578948,
+                    "f1": 91.12903225806451,
+                    "gold": 380,
+                    "pred": 364,
+                    "correct": 339
+                },
+                "macro_f1": 92.64167902848666
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "FUNG": {
+                    "p": 95.85889570552148,
+                    "r": 95.71209800918837,
+                    "f1": 95.78544061302682,
+                    "gold": 653,
+                    "pred": 652,
+                    "correct": 625
+                },
+                "NUT": {
+                    "p": 94.56521739130434,
+                    "r": 91.57894736842105,
+                    "f1": 93.04812834224599,
+                    "gold": 380,
+                    "pred": 368,
+                    "correct": 348
+                },
+                "macro_f1": 94.41678447763641
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "FUNG": {
+                    "p": 95.75471698113208,
+                    "r": 93.26186830015314,
+                    "f1": 94.49185415050427,
+                    "gold": 653,
+                    "pred": 636,
+                    "correct": 609
+                },
+                "NUT": {
+                    "p": 91.68900804289544,
+                    "r": 90.0,
+                    "f1": 90.83665338645417,
+                    "gold": 380,
+                    "pred": 373,
+                    "correct": 342
+                },
+                "macro_f1": 92.66425376847923
+            }
+        },
+        "DIS_vs_PATH": {
+            "mT5-Native-SP (Champion)": {
+                "DIS": {
+                    "p": 99.58391123439667,
+                    "r": 97.95361527967258,
+                    "f1": 98.76203576341128,
+                    "gold": 733,
+                    "pred": 721,
+                    "correct": 718
+                },
+                "PATH": {
+                    "p": 89.85507246376811,
+                    "r": 92.53731343283582,
+                    "f1": 91.1764705882353,
+                    "gold": 67,
+                    "pred": 69,
+                    "correct": 62
+                },
+                "macro_f1": 94.9692531758233
+            },
+            "mT5-Continuous (Word-Split)": {
+                "DIS": {
+                    "p": 96.66666666666667,
+                    "r": 94.95225102319236,
+                    "f1": 95.80178940123882,
+                    "gold": 733,
+                    "pred": 720,
+                    "correct": 696
+                },
+                "PATH": {
+                    "p": 83.07692307692308,
+                    "r": 80.59701492537313,
+                    "f1": 81.81818181818181,
+                    "gold": 67,
+                    "pred": 65,
+                    "correct": 54
+                },
+                "macro_f1": 88.80998560971031
+            },
+            "mT5-Continuous (Syllable-Split)": {
+                "DIS": {
+                    "p": 96.41379310344827,
+                    "r": 95.36152796725784,
+                    "f1": 95.88477366255144,
+                    "gold": 733,
+                    "pred": 725,
+                    "correct": 699
+                },
+                "PATH": {
+                    "p": 81.15942028985508,
+                    "r": 83.5820895522388,
+                    "f1": 82.3529411764706,
+                    "gold": 67,
+                    "pred": 69,
+                    "correct": 56
+                },
+                "macro_f1": 89.11885741951102
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "DIS": {
+                    "p": 97.12328767123287,
+                    "r": 96.72578444747613,
+                    "f1": 96.92412850307588,
+                    "gold": 733,
+                    "pred": 730,
+                    "correct": 709
+                },
+                "PATH": {
+                    "p": 85.24590163934425,
+                    "r": 77.61194029850746,
+                    "f1": 81.24999999999999,
+                    "gold": 67,
+                    "pred": 61,
+                    "correct": 52
+                },
+                "macro_f1": 89.08706425153792
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "DIS": {
+                    "p": 96.13259668508287,
+                    "r": 94.95225102319236,
+                    "f1": 95.53877831159919,
+                    "gold": 733,
+                    "pred": 724,
+                    "correct": 696
+                },
+                "PATH": {
+                    "p": 78.68852459016394,
+                    "r": 71.64179104477611,
+                    "f1": 75.0,
+                    "gold": 67,
+                    "pred": 61,
+                    "correct": 48
+                },
+                "macro_f1": 85.26938915579959
+            }
+        }
+    },
+    "suite9_oov_generalization": {
+        "mT5-Native-SP (Champion)": {
+            "seen_metrics": {
+                "precision": 98.73411127318191,
+                "recall": 98.76498176133403,
+                "f1": 98.74954410462148,
+                "accuracy": 0.0,
+                "gold_count": 19190,
+                "pred_count": 19196,
+                "correct_count": 18953
+            },
+            "unseen_metrics": {
+                "precision": 87.66519823788546,
+                "recall": 87.37650933040615,
+                "f1": 87.52061572292469,
+                "accuracy": 0.0,
+                "gold_count": 911,
+                "pred_count": 908,
+                "correct_count": 796
+            },
+            "oov_retention_pct": 88.62888078774303
+        },
+        "mT5-Continuous (Word-Split)": {
+            "seen_metrics": {
+                "precision": 95.90211794681245,
+                "recall": 94.1479937467431,
+                "f1": 95.01696074048752,
+                "accuracy": 0.0,
+                "gold_count": 19190,
+                "pred_count": 18839,
+                "correct_count": 18067
+            },
+            "unseen_metrics": {
+                "precision": 59.34393638170974,
+                "recall": 65.5323819978046,
+                "f1": 62.2848200312989,
+                "accuracy": 0.0,
+                "gold_count": 911,
+                "pred_count": 1006,
+                "correct_count": 597
+            },
+            "oov_retention_pct": 65.55126531716017
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "seen_metrics": {
+                "precision": 95.85035818519502,
+                "recall": 94.12714955706097,
+                "f1": 94.98093860917577,
+                "accuracy": 0.0,
+                "gold_count": 19190,
+                "pred_count": 18845,
+                "correct_count": 18063
+            },
+            "unseen_metrics": {
+                "precision": 58.80626223091977,
+                "recall": 65.97145993413831,
+                "f1": 62.18313502327988,
+                "accuracy": 0.0,
+                "gold_count": 911,
+                "pred_count": 1022,
+                "correct_count": 601
+            },
+            "oov_retention_pct": 65.46906772436611
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "seen_metrics": {
+                "precision": 96.35476165749299,
+                "recall": 96.69619593538302,
+                "f1": 96.52517686225552,
+                "accuracy": 0.0,
+                "gold_count": 19190,
+                "pred_count": 19258,
+                "correct_count": 18556
+            },
+            "unseen_metrics": {
+                "precision": 61.98547215496368,
+                "recall": 56.2019758507135,
+                "f1": 58.95221646516983,
+                "accuracy": 0.0,
+                "gold_count": 911,
+                "pred_count": 826,
+                "correct_count": 512
+            },
+            "oov_retention_pct": 61.074445426084544
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "seen_metrics": {
+                "precision": 95.29780564263322,
+                "recall": 95.04950495049505,
+                "f1": 95.17349334724757,
+                "accuracy": 0.0,
+                "gold_count": 19190,
+                "pred_count": 19140,
+                "correct_count": 18240
+            },
+            "unseen_metrics": {
+                "precision": 59.63488843813387,
+                "recall": 64.54445664105378,
+                "f1": 61.99261992619926,
+                "accuracy": 0.0,
+                "gold_count": 911,
+                "pred_count": 986,
+                "correct_count": 588
+            },
+            "oov_retention_pct": 65.13643425907945
+        }
+    },
+    "suite10_boundary_affix_hygiene": {
+        "mT5-Native-SP (Champion)": {
+            "total_predictions": 20104,
+            "leaked_affix_spans": 0,
+            "leakage_rate_pct": 0.0
+        },
+        "mT5-Continuous (Word-Split)": {
+            "total_predictions": 19845,
+            "leaked_affix_spans": 13,
+            "leakage_rate_pct": 0.0655076845553036
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "total_predictions": 19867,
+            "leaked_affix_spans": 12,
+            "leakage_rate_pct": 0.06040167111290079
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "total_predictions": 20084,
+            "leaked_affix_spans": 7,
+            "leakage_rate_pct": 0.03485361481776538
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "total_predictions": 20126,
+            "leaked_affix_spans": 10,
+            "leakage_rate_pct": 0.04968697207592169
+        }
+    },
+    "suite11_generic_umbrella_rejection": {
+        "mT5-Native-SP (Champion)": {
+            "umbrella_occurrences": 1753,
+            "false_positive_hallucinations": 113,
+            "rejection_accuracy": 93.55390758699372
+        },
+        "mT5-Continuous (Word-Split)": {
+            "umbrella_occurrences": 1753,
+            "false_positive_hallucinations": 110,
+            "rejection_accuracy": 93.72504278379921
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "umbrella_occurrences": 1753,
+            "false_positive_hallucinations": 108,
+            "rejection_accuracy": 93.83913291500285
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "umbrella_occurrences": 1753,
+            "false_positive_hallucinations": 111,
+            "rejection_accuracy": 93.66799771819737
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "umbrella_occurrences": 1753,
+            "false_positive_hallucinations": 120,
+            "rejection_accuracy": 93.15459212778094
+        }
+    },
+    "statistical_significance_bootstrap": {
+        "mT5-Continuous (Word-Split)": {
+            "observed_delta_f1": 4.791052882677468,
+            "ci_95_low": 4.460930681149379,
+            "ci_95_high": 5.132210344910017,
+            "p_value": 0.0,
+            "significance": "p < 0.001 ***"
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "observed_delta_f1": 4.838556123911393,
+            "ci_95_low": 4.503518815666578,
+            "ci_95_high": 5.189607835269312,
+            "p_value": 0.0,
+            "significance": "p < 0.001 ***"
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "observed_delta_f1": 3.346740643616371,
+            "ci_95_low": 3.064227154882692,
+            "ci_95_high": 3.645751575679323,
+            "p_value": 0.0,
+            "significance": "p < 0.001 ***"
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "observed_delta_f1": 4.635303598874725,
+            "ci_95_low": 4.296751208666874,
+            "ci_95_high": 5.005931718696362,
+            "p_value": 0.0,
+            "significance": "p < 0.001 ***"
+        }
+    }
+}
