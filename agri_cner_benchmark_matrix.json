@@ -53,6 +53,80 @@
             "correct_count": 18828
         }
     },
+    "suite1_all_ncrfpp_setups": {
+        "BiLSTM-CNN-CRF (Word + Emb + BIOES)": {
+            "precision": 94.94124676359291,
+            "recall": 94.86095219143326,
+            "f1": 94.90108249346771,
+            "accuracy": 97.36569056951811,
+            "gold_count": 20101,
+            "pred_count": 20084,
+            "correct_count": 19068
+        },
+        "BiLSTM-CNN-CRF (Word + NoEmb + BIOES)": {
+            "precision": 94.96438960778413,
+            "recall": 94.1943186906124,
+            "f1": 94.57778665800845,
+            "accuracy": 97.17195817585788,
+            "gold_count": 20101,
+            "pred_count": 19938,
+            "correct_count": 18934
+        },
+        "BiLSTM-CNN-CRF (Word + Emb + BIO)": {
+            "precision": 94.89877331205744,
+            "recall": 94.67688174717675,
+            "f1": 94.78769767152286,
+            "accuracy": 97.40654229030285,
+            "gold_count": 20101,
+            "pred_count": 20054,
+            "correct_count": 19031
+        },
+        "BiLSTM-CNN-CRF (Word + NoEmb + BIO)": {
+            "precision": 94.9312671832042,
+            "recall": 94.47788667230486,
+            "f1": 94.70403430908092,
+            "accuracy": 97.19551683692394,
+            "gold_count": 20101,
+            "pred_count": 20005,
+            "correct_count": 18991
+        },
+        "BiLSTM-CNN-CRF (Syllable + Emb + BIOES)": {
+            "precision": 93.55063102454537,
+            "recall": 93.66698174220188,
+            "f1": 93.6087702289507,
+            "accuracy": 97.12935208669587,
+            "gold_count": 20101,
+            "pred_count": 20126,
+            "correct_count": 18828
+        },
+        "BiLSTM-CNN-CRF (Syllable + NoEmb + BIOES)": {
+            "precision": 93.79523785753506,
+            "recall": 93.47793642107358,
+            "f1": 93.6363183335825,
+            "accuracy": 97.19100560395385,
+            "gold_count": 20101,
+            "pred_count": 20033,
+            "correct_count": 18790
+        },
+        "BiLSTM-CNN-CRF (Syllable + Emb + BIO)": {
+            "precision": 93.87141998798317,
+            "recall": 93.26899159245808,
+            "f1": 93.56923614403713,
+            "accuracy": 97.20002806989405,
+            "gold_count": 20101,
+            "pred_count": 19972,
+            "correct_count": 18748
+        },
+        "BiLSTM-CNN-CRF (Syllable + NoEmb + BIO)": {
+            "precision": 93.4544549527128,
+            "recall": 93.40331326799661,
+            "f1": 93.42887711179118,
+            "accuracy": 97.06444045673727,
+            "gold_count": 20101,
+            "pred_count": 20090,
+            "correct_count": 18775
+        }
+    },
     "suite2_conceptual_vs_linguistic": {
         "mT5-Native-SP (Champion)": {
             "concept_metrics": {
