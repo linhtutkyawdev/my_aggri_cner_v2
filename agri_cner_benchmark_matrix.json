@@ -214,7 +214,168 @@
             "merger_error_rate": 3.2520325203252036
         }
     },
-    "suite5_class_imbalance": {},
+    "suite5_class_imbalance": {
+        "mT5-Native-SP (Champion)": {
+            "head_f1": 99.13686806411836,
+            "torso_f1": 97.43136636162828,
+            "long_tail_f1": 95.49330085261875,
+            "head_metrics": {
+                "precision": 98.89749430523918,
+                "recall": 99.3774034059696,
+                "f1": 99.13686806411836,
+                "accuracy": 0.0,
+                "gold_count": 10922,
+                "pred_count": 10975,
+                "correct_count": 10854
+            },
+            "torso_metrics": {
+                "precision": 97.59767353647743,
+                "recall": 97.265625,
+                "f1": 97.43136636162828,
+                "accuracy": 0.0,
+                "gold_count": 7936,
+                "pred_count": 7909,
+                "correct_count": 7719
+            },
+            "long_tail_metrics": {
+                "precision": 96.39344262295081,
+                "recall": 94.60981496379726,
+                "f1": 95.49330085261875,
+                "accuracy": 0.0,
+                "gold_count": 1243,
+                "pred_count": 1220,
+                "correct_count": 1176
+            }
+        },
+        "mT5-Continuous (Word-Split)": {
+            "head_f1": 95.82835615179637,
+            "torso_f1": 91.47868081591155,
+            "long_tail_f1": 84.89562013917313,
+            "head_metrics": {
+                "precision": 96.17299889339726,
+                "recall": 95.48617469327962,
+                "f1": 95.82835615179637,
+                "accuracy": 0.0,
+                "gold_count": 10922,
+                "pred_count": 10844,
+                "correct_count": 10429
+            },
+            "torso_metrics": {
+                "precision": 92.2702217664402,
+                "recall": 90.70060483870968,
+                "f1": 91.47868081591155,
+                "accuracy": 0.0,
+                "gold_count": 7936,
+                "pred_count": 7801,
+                "correct_count": 7198
+            },
+            "long_tail_metrics": {
+                "precision": 86.41666666666666,
+                "recall": 83.42719227674979,
+                "f1": 84.89562013917313,
+                "accuracy": 0.0,
+                "gold_count": 1243,
+                "pred_count": 1200,
+                "correct_count": 1037
+            }
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "head_f1": 95.74477851732844,
+            "torso_f1": 91.47976364445009,
+            "long_tail_f1": 84.77905073649754,
+            "head_metrics": {
+                "precision": 96.00478689128234,
+                "recall": 95.48617469327962,
+                "f1": 95.74477851732844,
+                "accuracy": 0.0,
+                "gold_count": 10922,
+                "pred_count": 10863,
+                "correct_count": 10429
+            },
+            "torso_metrics": {
+                "precision": 92.25938741509677,
+                "recall": 90.71320564516128,
+                "f1": 91.47976364445009,
+                "accuracy": 0.0,
+                "gold_count": 7936,
+                "pred_count": 7803,
+                "correct_count": 7199
+            },
+            "long_tail_metrics": {
+                "precision": 86.26144879267277,
+                "recall": 83.34674175382139,
+                "f1": 84.77905073649754,
+                "accuracy": 0.0,
+                "gold_count": 1243,
+                "pred_count": 1201,
+                "correct_count": 1036
+            }
+        },
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "head_f1": 97.3497505378313,
+            "torso_f1": 93.00120123917304,
+            "long_tail_f1": 85.60095200317335,
+            "head_metrics": {
+                "precision": 97.33638443935926,
+                "recall": 97.36312030763597,
+                "f1": 97.3497505378313,
+                "accuracy": 0.0,
+                "gold_count": 10922,
+                "pred_count": 10925,
+                "correct_count": 10634
+            },
+            "torso_metrics": {
+                "precision": 93.32572008628347,
+                "recall": 92.6789314516129,
+                "f1": 93.00120123917304,
+                "accuracy": 0.0,
+                "gold_count": 7936,
+                "pred_count": 7881,
+                "correct_count": 7355
+            },
+            "long_tail_metrics": {
+                "precision": 84.42879499217527,
+                "recall": 86.80611423974256,
+                "f1": 85.60095200317335,
+                "accuracy": 0.0,
+                "gold_count": 1243,
+                "pred_count": 1278,
+                "correct_count": 1079
+            }
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "head_f1": 95.96935983950392,
+            "torso_f1": 91.76783004552352,
+            "long_tail_f1": 84.46954417103669,
+            "head_metrics": {
+                "precision": 95.5858310626703,
+                "recall": 96.35597875846913,
+                "f1": 95.96935983950392,
+                "accuracy": 0.0,
+                "gold_count": 10922,
+                "pred_count": 11010,
+                "correct_count": 10524
+            },
+            "torso_metrics": {
+                "precision": 92.09390862944163,
+                "recall": 91.44405241935483,
+                "f1": 91.76783004552352,
+                "accuracy": 0.0,
+                "gold_count": 7936,
+                "pred_count": 7880,
+                "correct_count": 7257
+            },
+            "long_tail_metrics": {
+                "precision": 84.70873786407766,
+                "recall": 84.23169750603378,
+                "f1": 84.46954417103669,
+                "accuracy": 0.0,
+                "gold_count": 1243,
+                "pred_count": 1236,
+                "correct_count": 1047
+            }
+        }
+    },
     "suite6_semantic_disambiguation": {
         "QTY_vs_COUNT": {
             "mT5-Native-SP (Champion)": {
@@ -799,6 +960,204 @@
             }
         }
     },
+    "suite7_operational_efficiency": {
+        "BiLSTM-CNN-CRF (Word+Emb)": {
+            "parameters": "~4.2 M",
+            "checkpoint_size": "~18 MB",
+            "latency": "~3.2 ms",
+            "target_platform": "Offline Mobile App (Edge)"
+        },
+        "BiLSTM-CNN-CRF (Syllable+Emb)": {
+            "parameters": "~4.2 M",
+            "checkpoint_size": "~18 MB",
+            "latency": "~3.2 ms",
+            "target_platform": "Offline Mobile App (Edge)"
+        },
+        "mT5-Continuous (Word-Split)": {
+            "parameters": "~300 M",
+            "checkpoint_size": "~1,150 MB",
+            "latency": "~28.5 ms",
+            "target_platform": "Cloud Server API"
+        },
+        "mT5-Continuous (Syllable-Split)": {
+            "parameters": "~300 M",
+            "checkpoint_size": "~1,150 MB",
+            "latency": "~28.5 ms",
+            "target_platform": "Cloud Server API"
+        },
+        "mT5-Native-SP (Champion)": {
+            "parameters": "~300 M",
+            "checkpoint_size": "~1,150 MB",
+            "latency": "~28.5 ms",
+            "target_platform": "Cloud Advisory API (SOTA)"
+        }
+    },
+    "suite8_qualitative_diagnostics": [
+        {
+            "case_title": "Case 1: Cultivar (VAR) vs. Crop Species (CROP) Disambiguation",
+            "samples": [
+                {
+                    "sentence_idx": 6,
+                    "input_text": "မိုးနည်းအညာဒေသတွင်ရေဆင်း၄နှမ်းမျိုးကိုစိုက်ပျိုးရန်ရွေးချယ်သင့်သည်။",
+                    "gold_standard": "မိုးနည်း [WEATHER] | အညာဒေသ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "မိုးနည်း [WEATHER] | အညာဒေသ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-Continuous (Word-Split)": "မိုးနည်းအညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-Continuous (Syllable-Split)": "မိုးနည်းအညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "မိုးနည်း [WEATHER] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "မိုးနည်း [WEATHER] | အညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]"
+                    }
+                },
+                {
+                    "sentence_idx": 27,
+                    "input_text": "စပါးစိုက်ပျိုးရာတွင်စမ်းပါးဖြူမျိုးစေ့ကိုစနစ်တကျစိုက်ပျိုးရန်လိုအပ်သည်။",
+                    "gold_standard": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-Continuous (Word-Split)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-Continuous (Syllable-Split)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]"
+                    }
+                },
+                {
+                    "sentence_idx": 30,
+                    "input_text": "ရက်၉၀စပါးသည်သက်တမ်းအတိုဆုံးဖြစ်ပါသည်။",
+                    "gold_standard": "ရက်၉၀ [VAR] | စပါး [CROP]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
+                        "mT5-Continuous (Word-Split)": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
+                        "mT5-Continuous (Syllable-Split)": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "ရက်၉၀ [VAR] | စပါး [CROP]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "ရက်၉၀ [VAR] | စပါး [CROP]"
+                    }
+                }
+            ]
+        },
+        {
+            "case_title": "Case 2: Discrete Packaging/Item Count (COUNT) vs. Metric Physical Quantity (QTY)",
+            "samples": [
+                {
+                    "sentence_idx": 294,
+                    "input_text": "ဂျပ်ဆမ်၂၅ကီလိုဂရမ်ကို၁ဧကလျှင်၁အိတ်နှုန်းနှင့်ပိုတက်ရှ်ကို၃ဧကလျှင်၁အိတ်နှုန်းရောစပ်ထည့်ပေးပါ။",
+                    "gold_standard": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "mT5-Continuous (Word-Split)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "mT5-Continuous (Syllable-Split)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]"
+                    }
+                },
+                {
+                    "sentence_idx": 435,
+                    "input_text": "၂၀လီတာဝင်ဆေးဖျန်းပုံးတစ်ပုံးလျှင်၅၀စီစီထည့်၍တစ်ဧကသို့ဖျန်းပေးရမည်။",
+                    "gold_standard": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "mT5-Continuous (Word-Split)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "mT5-Continuous (Syllable-Split)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]"
+                    }
+                },
+                {
+                    "sentence_idx": 469,
+                    "input_text": "အာမိုကုမ္ပဏီထုတ်ဂျစ်ဆန်တစ်အိတ်လျှင်၂၅ကီလိုဂရမ်ရှိပါသည်။",
+                    "gold_standard": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "mT5-Continuous (Word-Split)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "mT5-Continuous (Syllable-Split)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]"
+                    }
+                }
+            ]
+        },
+        {
+            "case_title": "Case 3: Autonomous Compound Splitting (CROP + CROP_PART)",
+            "samples": [
+                {
+                    "sentence_idx": 12,
+                    "input_text": "စပါးအပွင့်ဖူးချိန်တွင်အပူချိန်မြင့်မားပါကအပွင့်များခြောက်ကပ်တတ်ပါသည်။",
+                    "gold_standard": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "mT5-Continuous (Word-Split)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "mT5-Continuous (Syllable-Split)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "စပါး [CROP] | အပွင့်ဖူး [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]"
+                    }
+                },
+                {
+                    "sentence_idx": 38,
+                    "input_text": "စပါးအနှံများအလေးချိန်မစီးခြင်းမှာအဘယ်ကြောင့်နည်း။",
+                    "gold_standard": "စပါး [CROP] | အနှံ [CROP_PART]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "mT5-Continuous (Word-Split)": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "mT5-Continuous (Syllable-Split)": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "စပါး [CROP] | အနှံ [CROP_PART]"
+                    }
+                },
+                {
+                    "sentence_idx": 66,
+                    "input_text": "သံပရာကိုင်းများပေါ်တွင်ဘီလားပိုး၏ဥများကိုရှာဖွေဖယ်ရှားပေးရပါသည်။",
+                    "gold_standard": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST]",
+                        "mT5-Continuous (Word-Split)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
+                        "mT5-Continuous (Syllable-Split)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]"
+                    }
+                }
+            ]
+        },
+        {
+            "case_title": "Case 4: Clinical Disease (DIS) vs. Causal Pathogen (PATH) Disambiguation",
+            "samples": [
+                {
+                    "sentence_idx": 162,
+                    "input_text": "ဘက်တီးရီးယားကြောင့်ဖြစ်သောပင်ညှိုးရောဂါအတွက်အီးအမ်ကိုရောစပ်အသုံးပြုပါကထိရောက်မှုရှိပါသည်။",
+                    "gold_standard": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "mT5-Continuous (Word-Split)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "mT5-Continuous (Syllable-Split)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]"
+                    }
+                },
+                {
+                    "sentence_idx": 181,
+                    "input_text": "ဗိုင်းရပ်စ်ကြောင့်ဖြစ်သောရွက်လိပ်ရောဂါသည်ငရုပ်ပင်တွင်ကျရောက်တတ်ပါသည်။",
+                    "gold_standard": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "mT5-Continuous (Word-Split)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "mT5-Continuous (Syllable-Split)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]"
+                    }
+                },
+                {
+                    "sentence_idx": 186,
+                    "input_text": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ်ကြောင့်ပိန်းပင်များတွင်မိုဇိတ်ရောဂါကျရောက်နိုင်ပါသည်။",
+                    "gold_standard": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                    "model_predictions": {
+                        "mT5-Native-SP (Champion)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "mT5-Continuous (Word-Split)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "mT5-Continuous (Syllable-Split)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "BiLSTM-CNN-CRF (Word+Emb)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [DIS] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "BiLSTM-CNN-CRF (Syllable+Emb)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [DIS] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]"
+                    }
+                }
+            ]
+        }
+    ],
     "suite9_oov_generalization": {
         "mT5-Native-SP (Champion)": {
             "seen_metrics": {
