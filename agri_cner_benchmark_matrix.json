@@ -7,16 +7,7 @@
         "benchmark_suites_count": 11
     },
     "suite1_standard_cner": {
-        "mT5-Native-SP (Champion)": {
-            "precision": 98.23418225228811,
-            "recall": 98.24884334112731,
-            "f1": 98.24151224972019,
-            "accuracy": 99.1325901494722,
-            "gold_count": 20101,
-            "pred_count": 20104,
-            "correct_count": 19749
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "precision": 94.04887881078358,
             "recall": 92.85110193522709,
             "f1": 93.44615230561259,
@@ -25,14 +16,23 @@
             "pred_count": 19845,
             "correct_count": 18664
         },
-        "mT5-Continuous (Syllable-Split)": {
-            "precision": 93.9447324709317,
-            "recall": 92.85110193522709,
-            "f1": 93.39471577261807,
-            "accuracy": 96.7684615481009,
+        "mT5-word": {
+            "precision": 94.7091537652187,
+            "recall": 94.04009750758668,
+            "f1": 94.37343984023963,
+            "accuracy": 96.88001162697458,
             "gold_count": 20101,
-            "pred_count": 19867,
-            "correct_count": 18664
+            "pred_count": 19959,
+            "correct_count": 18903
+        },
+        "mT5-syllable": {
+            "precision": 93.64664488564966,
+            "recall": 92.68693099845778,
+            "f1": 93.16431643164316,
+            "accuracy": 96.4921689011402,
+            "gold_count": 20101,
+            "pred_count": 19895,
+            "correct_count": 18631
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "precision": 94.94124676359291,
@@ -128,28 +128,7 @@
         }
     },
     "suite2_conceptual_vs_linguistic": {
-        "mT5-Native-SP (Champion)": {
-            "concept_metrics": {
-                "precision": 98.20048234493846,
-                "recall": 98.27340800792128,
-                "f1": 98.23693164243737,
-                "accuracy": 0.0,
-                "gold_count": 16159,
-                "pred_count": 16171,
-                "correct_count": 15880
-            },
-            "non_concept_metrics": {
-                "precision": 98.37274345283498,
-                "recall": 98.14814814814815,
-                "f1": 98.26031746031745,
-                "accuracy": 0.0,
-                "gold_count": 3942,
-                "pred_count": 3933,
-                "correct_count": 3869
-            },
-            "concept_gap": -0.023385817880082982
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "concept_metrics": {
                 "precision": 94.52792386676684,
                 "recall": 93.43399962868989,
@@ -170,26 +149,47 @@
             },
             "concept_gap": 2.7173817963263076
         },
-        "mT5-Continuous (Syllable-Split)": {
+        "mT5-word": {
             "concept_metrics": {
-                "precision": 94.33125,
-                "recall": 93.40305711987128,
-                "f1": 93.86485898193351,
+                "precision": 95.27216174183515,
+                "recall": 94.77690451141778,
+                "f1": 95.02388782031394,
                 "accuracy": 0.0,
                 "gold_count": 16159,
-                "pred_count": 16000,
-                "correct_count": 15093
+                "pred_count": 16075,
+                "correct_count": 15315
             },
             "non_concept_metrics": {
-                "precision": 92.34548745797775,
-                "recall": 90.58853373921866,
-                "f1": 91.4585734409015,
+                "precision": 92.37899073120495,
+                "recall": 91.01978691019787,
+                "f1": 91.69435215946844,
                 "accuracy": 0.0,
                 "gold_count": 3942,
-                "pred_count": 3867,
-                "correct_count": 3571
+                "pred_count": 3884,
+                "correct_count": 3588
             },
-            "concept_gap": 2.4062855410320054
+            "concept_gap": 3.329535660845508
+        },
+        "mT5-syllable": {
+            "concept_metrics": {
+                "precision": 94.04420027469097,
+                "recall": 93.22359056872331,
+                "f1": 93.63209746091928,
+                "accuracy": 0.0,
+                "gold_count": 16159,
+                "pred_count": 16018,
+                "correct_count": 15064
+            },
+            "non_concept_metrics": {
+                "precision": 92.004126902244,
+                "recall": 90.48706240487063,
+                "f1": 91.23928891162554,
+                "accuracy": 0.0,
+                "gold_count": 3942,
+                "pred_count": 3877,
+                "correct_count": 3567
+            },
+            "concept_gap": 2.392808549293747
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "concept_metrics": {
@@ -238,44 +238,44 @@
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "tool": "Pyidaungsu Word Dict",
             "dependency": "High (Dictionary OOV)",
-            "f1_delta": -3.340429756252476
+            "f1_delta": 1.4549301878551262
         },
         "BiLSTM-CNN-CRF (Syllable+Emb)": {
             "tool": "Rule Syllable Breaker",
             "dependency": "Medium (Regex Grammar)",
-            "f1_delta": -4.632742020769484
+            "f1_delta": 0.16261792333811798
         },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-word": {
             "tool": "Boundary-Stripped Dict",
             "dependency": "High (Cascading Split)",
-            "f1_delta": -4.795359944107602
+            "f1_delta": 0.927287534627041
         },
-        "mT5-Continuous (Syllable-Split)": {
+        "mT5-syllable": {
             "tool": "Boundary-Stripped Rule",
             "dependency": "Medium (Syllable Grammar)",
-            "f1_delta": -4.846796477102117
+            "f1_delta": -0.28183587396942755
         },
-        "mT5-Native-SP (Champion)": {
+        "mT5-default": {
             "tool": "None (Direct Raw Text)",
             "dependency": "Zero (Pure End-to-End)",
             "f1_delta": 0.0
         }
     },
     "suite4_compound_splitting": {
-        "mT5-Native-SP (Champion)": {
-            "total_compounds": 246,
-            "split_accuracy": 98.78048780487805,
-            "merger_error_rate": 0.0
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "total_compounds": 246,
             "split_accuracy": 87.39837398373984,
             "merger_error_rate": 4.0650406504065035
         },
-        "mT5-Continuous (Syllable-Split)": {
+        "mT5-word": {
             "total_compounds": 246,
-            "split_accuracy": 87.8048780487805,
-            "merger_error_rate": 4.471544715447155
+            "split_accuracy": 94.71544715447155,
+            "merger_error_rate": 0.0
+        },
+        "mT5-syllable": {
+            "total_compounds": 246,
+            "split_accuracy": 88.21138211382113,
+            "merger_error_rate": 3.6585365853658534
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "total_compounds": 246,
@@ -289,39 +289,7 @@
         }
     },
     "suite5_class_imbalance": {
-        "mT5-Native-SP (Champion)": {
-            "head_f1": 99.13686806411836,
-            "torso_f1": 97.43136636162828,
-            "long_tail_f1": 95.49330085261875,
-            "head_metrics": {
-                "precision": 98.89749430523918,
-                "recall": 99.3774034059696,
-                "f1": 99.13686806411836,
-                "accuracy": 0.0,
-                "gold_count": 10922,
-                "pred_count": 10975,
-                "correct_count": 10854
-            },
-            "torso_metrics": {
-                "precision": 97.59767353647743,
-                "recall": 97.265625,
-                "f1": 97.43136636162828,
-                "accuracy": 0.0,
-                "gold_count": 7936,
-                "pred_count": 7909,
-                "correct_count": 7719
-            },
-            "long_tail_metrics": {
-                "precision": 96.39344262295081,
-                "recall": 94.60981496379726,
-                "f1": 95.49330085261875,
-                "accuracy": 0.0,
-                "gold_count": 1243,
-                "pred_count": 1220,
-                "correct_count": 1176
-            }
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "head_f1": 95.82835615179637,
             "torso_f1": 91.47868081591155,
             "long_tail_f1": 84.89562013917313,
@@ -353,36 +321,68 @@
                 "correct_count": 1037
             }
         },
-        "mT5-Continuous (Syllable-Split)": {
-            "head_f1": 95.74477851732844,
-            "torso_f1": 91.47976364445009,
-            "long_tail_f1": 84.77905073649754,
+        "mT5-word": {
+            "head_f1": 97.00659099231049,
+            "torso_f1": 91.93374373294407,
+            "long_tail_f1": 86.59877800407332,
             "head_metrics": {
-                "precision": 96.00478689128234,
-                "recall": 95.48617469327962,
-                "f1": 95.74477851732844,
+                "precision": 96.98883397400697,
+                "recall": 97.0243545138253,
+                "f1": 97.00659099231049,
                 "accuracy": 0.0,
                 "gold_count": 10922,
-                "pred_count": 10863,
-                "correct_count": 10429
+                "pred_count": 10926,
+                "correct_count": 10597
             },
             "torso_metrics": {
-                "precision": 92.25938741509677,
-                "recall": 90.71320564516128,
-                "f1": 91.47976364445009,
+                "precision": 92.60964071090653,
+                "recall": 91.26764112903226,
+                "f1": 91.93374373294407,
                 "accuracy": 0.0,
                 "gold_count": 7936,
-                "pred_count": 7803,
-                "correct_count": 7199
+                "pred_count": 7821,
+                "correct_count": 7243
             },
             "long_tail_metrics": {
-                "precision": 86.26144879267277,
-                "recall": 83.34674175382139,
-                "f1": 84.77905073649754,
+                "precision": 87.70627062706271,
+                "recall": 85.51890587288817,
+                "f1": 86.59877800407332,
                 "accuracy": 0.0,
                 "gold_count": 1243,
-                "pred_count": 1201,
-                "correct_count": 1036
+                "pred_count": 1212,
+                "correct_count": 1063
+            }
+        },
+        "mT5-syllable": {
+            "head_f1": 95.76430636501307,
+            "torso_f1": 91.02564102564104,
+            "long_tail_f1": 83.7893017558187,
+            "head_metrics": {
+                "precision": 95.99779188517803,
+                "recall": 95.53195385460538,
+                "f1": 95.76430636501307,
+                "accuracy": 0.0,
+                "gold_count": 10922,
+                "pred_count": 10869,
+                "correct_count": 10434
+            },
+            "torso_metrics": {
+                "precision": 91.70076726342711,
+                "recall": 90.36038306451613,
+                "f1": 91.02564102564104,
+                "accuracy": 0.0,
+                "gold_count": 7936,
+                "pred_count": 7820,
+                "correct_count": 7171
+            },
+            "long_tail_metrics": {
+                "precision": 85.07462686567165,
+                "recall": 82.5422365245374,
+                "f1": 83.7893017558187,
+                "accuracy": 0.0,
+                "gold_count": 1243,
+                "pred_count": 1206,
+                "correct_count": 1026
             }
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
@@ -452,26 +452,7 @@
     },
     "suite6_semantic_disambiguation": {
         "QTY_vs_COUNT": {
-            "mT5-Native-SP (Champion)": {
-                "QTY": {
-                    "p": 98.18435754189943,
-                    "r": 96.16963064295486,
-                    "f1": 97.16655148583274,
-                    "gold": 731,
-                    "pred": 716,
-                    "correct": 703
-                },
-                "COUNT": {
-                    "p": 96.58886894075404,
-                    "r": 99.2619926199262,
-                    "f1": 97.90718835304823,
-                    "gold": 542,
-                    "pred": 557,
-                    "correct": 538
-                },
-                "macro_f1": 97.53686991944048
-            },
-            "mT5-Continuous (Word-Split)": {
+            "mT5-default": {
                 "QTY": {
                     "p": 96.105702364395,
                     "r": 94.52804377564979,
@@ -490,24 +471,43 @@
                 },
                 "macro_f1": 93.85828311827618
             },
-            "mT5-Continuous (Syllable-Split)": {
+            "mT5-word": {
                 "QTY": {
-                    "p": 96.35854341736695,
-                    "r": 94.11764705882352,
-                    "f1": 95.22491349480968,
+                    "p": 95.41666666666667,
+                    "r": 93.98084815321477,
+                    "f1": 94.6933149552033,
                     "gold": 731,
-                    "pred": 714,
-                    "correct": 688
+                    "pred": 720,
+                    "correct": 687
                 },
                 "COUNT": {
-                    "p": 91.75627240143369,
-                    "r": 94.4649446494465,
-                    "f1": 93.0909090909091,
+                    "p": 92.3076923076923,
+                    "r": 95.20295202952029,
+                    "f1": 93.73297002724794,
                     "gold": 542,
-                    "pred": 558,
-                    "correct": 512
+                    "pred": 559,
+                    "correct": 516
                 },
-                "macro_f1": 94.15791129285938
+                "macro_f1": 94.21314249122563
+            },
+            "mT5-syllable": {
+                "QTY": {
+                    "p": 96.10027855153204,
+                    "r": 94.39124487004104,
+                    "f1": 95.23809523809523,
+                    "gold": 731,
+                    "pred": 718,
+                    "correct": 690
+                },
+                "COUNT": {
+                    "p": 91.7117117117117,
+                    "r": 93.91143911439114,
+                    "f1": 92.79854147675478,
+                    "gold": 542,
+                    "pred": 555,
+                    "correct": 509
+                },
+                "macro_f1": 94.018318357425
             },
             "BiLSTM-CNN-CRF (Word+Emb)": {
                 "QTY": {
@@ -549,26 +549,7 @@
             }
         },
         "TIME_vs_PERIOD": {
-            "mT5-Native-SP (Champion)": {
-                "TIME": {
-                    "p": 97.93103448275862,
-                    "r": 98.61111111111111,
-                    "f1": 98.26989619377161,
-                    "gold": 288,
-                    "pred": 290,
-                    "correct": 284
-                },
-                "PERIOD": {
-                    "p": 99.49302915082383,
-                    "r": 99.74587039390089,
-                    "f1": 99.61928934010153,
-                    "gold": 787,
-                    "pred": 789,
-                    "correct": 785
-                },
-                "macro_f1": 98.94459276693658
-            },
-            "mT5-Continuous (Word-Split)": {
+            "mT5-default": {
                 "TIME": {
                     "p": 72.0,
                     "r": 68.75,
@@ -587,24 +568,43 @@
                 },
                 "macro_f1": 84.1908209176841
             },
-            "mT5-Continuous (Syllable-Split)": {
+            "mT5-word": {
                 "TIME": {
-                    "p": 73.43173431734317,
-                    "r": 69.09722222222221,
-                    "f1": 71.19856887298747,
+                    "p": 75.36231884057972,
+                    "r": 72.22222222222221,
+                    "f1": 73.75886524822695,
                     "gold": 288,
-                    "pred": 271,
-                    "correct": 199
+                    "pred": 276,
+                    "correct": 208
                 },
                 "PERIOD": {
-                    "p": 97.73584905660377,
-                    "r": 98.72935196950444,
-                    "f1": 98.2300884955752,
+                    "p": 97.47474747474747,
+                    "r": 98.09402795425667,
+                    "f1": 97.78340721975934,
                     "gold": 787,
-                    "pred": 795,
-                    "correct": 777
+                    "pred": 792,
+                    "correct": 772
                 },
-                "macro_f1": 84.71432868428133
+                "macro_f1": 85.77113623399315
+            },
+            "mT5-syllable": {
+                "TIME": {
+                    "p": 72.76119402985076,
+                    "r": 67.70833333333334,
+                    "f1": 70.14388489208633,
+                    "gold": 288,
+                    "pred": 268,
+                    "correct": 195
+                },
+                "PERIOD": {
+                    "p": 97.85353535353535,
+                    "r": 98.47522236340534,
+                    "f1": 98.16339455351488,
+                    "gold": 787,
+                    "pred": 792,
+                    "correct": 775
+                },
+                "macro_f1": 84.1536397228006
             },
             "BiLSTM-CNN-CRF (Word+Emb)": {
                 "TIME": {
@@ -646,26 +646,7 @@
             }
         },
         "CROP_vs_VAR": {
-            "mT5-Native-SP (Champion)": {
-                "CROP": {
-                    "p": 98.71987951807229,
-                    "r": 99.7210953346856,
-                    "f1": 99.21796165489404,
-                    "gold": 3944,
-                    "pred": 3984,
-                    "correct": 3933
-                },
-                "VAR": {
-                    "p": 92.11618257261411,
-                    "r": 90.98360655737704,
-                    "f1": 91.5463917525773,
-                    "gold": 244,
-                    "pred": 241,
-                    "correct": 222
-                },
-                "macro_f1": 95.38217670373567
-            },
-            "mT5-Continuous (Word-Split)": {
+            "mT5-default": {
                 "CROP": {
                     "p": 96.90904484418546,
                     "r": 96.98275862068965,
@@ -684,24 +665,43 @@
                 },
                 "macro_f1": 88.97927297401782
             },
-            "mT5-Continuous (Syllable-Split)": {
+            "mT5-word": {
                 "CROP": {
-                    "p": 96.90904484418546,
-                    "r": 96.98275862068965,
-                    "f1": 96.94588772018754,
+                    "p": 97.761569416499,
+                    "r": 98.55476673427992,
+                    "f1": 98.15656565656568,
                     "gold": 3944,
-                    "pred": 3947,
-                    "correct": 3825
+                    "pred": 3976,
+                    "correct": 3887
                 },
                 "VAR": {
-                    "p": 82.68398268398268,
-                    "r": 78.27868852459017,
-                    "f1": 80.42105263157896,
+                    "p": 80.42553191489363,
+                    "r": 77.45901639344262,
+                    "f1": 78.91440501043841,
                     "gold": 244,
-                    "pred": 231,
-                    "correct": 191
+                    "pred": 235,
+                    "correct": 189
                 },
-                "macro_f1": 88.68347017588326
+                "macro_f1": 88.53548533350204
+            },
+            "mT5-syllable": {
+                "CROP": {
+                    "p": 96.84183931278424,
+                    "r": 97.18559837728195,
+                    "f1": 97.01341432548722,
+                    "gold": 3944,
+                    "pred": 3958,
+                    "correct": 3833
+                },
+                "VAR": {
+                    "p": 80.26315789473685,
+                    "r": 75.0,
+                    "f1": 77.54237288135593,
+                    "gold": 244,
+                    "pred": 228,
+                    "correct": 183
+                },
+                "macro_f1": 87.27789360342157
             },
             "BiLSTM-CNN-CRF (Word+Emb)": {
                 "CROP": {
@@ -743,26 +743,7 @@
             }
         },
         "WEATHER_vs_TEMP": {
-            "mT5-Native-SP (Champion)": {
-                "WEATHER": {
-                    "p": 98.5781990521327,
-                    "r": 98.5781990521327,
-                    "f1": 98.5781990521327,
-                    "gold": 211,
-                    "pred": 211,
-                    "correct": 208
-                },
-                "TEMP": {
-                    "p": 100.0,
-                    "r": 100.0,
-                    "f1": 100.0,
-                    "gold": 33,
-                    "pred": 33,
-                    "correct": 33
-                },
-                "macro_f1": 99.28909952606635
-            },
-            "mT5-Continuous (Word-Split)": {
+            "mT5-default": {
                 "WEATHER": {
                     "p": 77.94871794871796,
                     "r": 72.03791469194313,
@@ -781,14 +762,14 @@
                 },
                 "macro_f1": 87.4384236453202
             },
-            "mT5-Continuous (Syllable-Split)": {
+            "mT5-word": {
                 "WEATHER": {
-                    "p": 78.06122448979592,
-                    "r": 72.51184834123224,
-                    "f1": 75.1842751842752,
+                    "p": 82.38341968911918,
+                    "r": 75.35545023696683,
+                    "f1": 78.71287128712872,
                     "gold": 211,
-                    "pred": 196,
-                    "correct": 153
+                    "pred": 193,
+                    "correct": 159
                 },
                 "TEMP": {
                     "p": 100.0,
@@ -798,7 +779,26 @@
                     "pred": 33,
                     "correct": 33
                 },
-                "macro_f1": 87.59213759213759
+                "macro_f1": 89.35643564356437
+            },
+            "mT5-syllable": {
+                "WEATHER": {
+                    "p": 76.09756097560975,
+                    "r": 73.93364928909952,
+                    "f1": 75.0,
+                    "gold": 211,
+                    "pred": 205,
+                    "correct": 156
+                },
+                "TEMP": {
+                    "p": 100.0,
+                    "r": 100.0,
+                    "f1": 100.0,
+                    "gold": 33,
+                    "pred": 33,
+                    "correct": 33
+                },
+                "macro_f1": 87.5
             },
             "BiLSTM-CNN-CRF (Word+Emb)": {
                 "WEATHER": {
@@ -840,26 +840,7 @@
             }
         },
         "FUNG_vs_NUT": {
-            "mT5-Native-SP (Champion)": {
-                "FUNG": {
-                    "p": 96.40625,
-                    "r": 94.48698315467074,
-                    "f1": 95.43696829079659,
-                    "gold": 653,
-                    "pred": 640,
-                    "correct": 617
-                },
-                "NUT": {
-                    "p": 95.4177897574124,
-                    "r": 93.15789473684211,
-                    "f1": 94.27430093209054,
-                    "gold": 380,
-                    "pred": 371,
-                    "correct": 354
-                },
-                "macro_f1": 94.85563461144356
-            },
-            "mT5-Continuous (Word-Split)": {
+            "mT5-default": {
                 "FUNG": {
                     "p": 95.76138147566719,
                     "r": 93.41500765696784,
@@ -878,24 +859,43 @@
                 },
                 "macro_f1": 92.92440559804379
             },
-            "mT5-Continuous (Syllable-Split)": {
+            "mT5-word": {
                 "FUNG": {
-                    "p": 95.87301587301587,
-                    "r": 92.49617151607963,
-                    "f1": 94.15432579890881,
+                    "p": 96.37223974763407,
+                    "r": 93.56814701378255,
+                    "f1": 94.94949494949495,
                     "gold": 653,
-                    "pred": 630,
-                    "correct": 604
+                    "pred": 634,
+                    "correct": 611
                 },
                 "NUT": {
-                    "p": 93.13186813186813,
-                    "r": 89.21052631578948,
-                    "f1": 91.12903225806451,
+                    "p": 93.97260273972603,
+                    "r": 90.26315789473685,
+                    "f1": 92.0805369127517,
                     "gold": 380,
-                    "pred": 364,
-                    "correct": 339
+                    "pred": 365,
+                    "correct": 343
                 },
-                "macro_f1": 92.64167902848666
+                "macro_f1": 93.51501593112332
+            },
+            "mT5-syllable": {
+                "FUNG": {
+                    "p": 94.27244582043343,
+                    "r": 93.26186830015314,
+                    "f1": 93.76443418013857,
+                    "gold": 653,
+                    "pred": 646,
+                    "correct": 609
+                },
+                "NUT": {
+                    "p": 91.82561307901908,
+                    "r": 88.68421052631578,
+                    "f1": 90.22757697456493,
+                    "gold": 380,
+                    "pred": 367,
+                    "correct": 337
+                },
+                "macro_f1": 91.99600557735175
             },
             "BiLSTM-CNN-CRF (Word+Emb)": {
                 "FUNG": {
@@ -937,26 +937,7 @@
             }
         },
         "DIS_vs_PATH": {
-            "mT5-Native-SP (Champion)": {
-                "DIS": {
-                    "p": 99.58391123439667,
-                    "r": 97.95361527967258,
-                    "f1": 98.76203576341128,
-                    "gold": 733,
-                    "pred": 721,
-                    "correct": 718
-                },
-                "PATH": {
-                    "p": 89.85507246376811,
-                    "r": 92.53731343283582,
-                    "f1": 91.1764705882353,
-                    "gold": 67,
-                    "pred": 69,
-                    "correct": 62
-                },
-                "macro_f1": 94.9692531758233
-            },
-            "mT5-Continuous (Word-Split)": {
+            "mT5-default": {
                 "DIS": {
                     "p": 96.66666666666667,
                     "r": 94.95225102319236,
@@ -975,24 +956,43 @@
                 },
                 "macro_f1": 88.80998560971031
             },
-            "mT5-Continuous (Syllable-Split)": {
+            "mT5-word": {
                 "DIS": {
-                    "p": 96.41379310344827,
-                    "r": 95.36152796725784,
-                    "f1": 95.88477366255144,
+                    "p": 96.53259361997226,
+                    "r": 94.95225102319236,
+                    "f1": 95.73590096286107,
                     "gold": 733,
-                    "pred": 725,
-                    "correct": 699
+                    "pred": 721,
+                    "correct": 696
                 },
                 "PATH": {
-                    "p": 81.15942028985508,
+                    "p": 83.5820895522388,
                     "r": 83.5820895522388,
-                    "f1": 82.3529411764706,
+                    "f1": 83.5820895522388,
                     "gold": 67,
-                    "pred": 69,
+                    "pred": 67,
                     "correct": 56
                 },
-                "macro_f1": 89.11885741951102
+                "macro_f1": 89.65899525754993
+            },
+            "mT5-syllable": {
+                "DIS": {
+                    "p": 95.55555555555556,
+                    "r": 93.86084583901774,
+                    "f1": 94.70061940812113,
+                    "gold": 733,
+                    "pred": 720,
+                    "correct": 688
+                },
+                "PATH": {
+                    "p": 72.22222222222221,
+                    "r": 77.61194029850746,
+                    "f1": 74.82014388489208,
+                    "gold": 67,
+                    "pred": 72,
+                    "correct": 52
+                },
+                "macro_f1": 84.7603816465066
             },
             "BiLSTM-CNN-CRF (Word+Emb)": {
                 "DIS": {
@@ -1047,19 +1047,19 @@
             "latency": "~3.2 ms",
             "target_platform": "Offline Mobile App (Edge)"
         },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-word": {
             "parameters": "~300 M",
             "checkpoint_size": "~1,150 MB",
             "latency": "~28.5 ms",
             "target_platform": "Cloud Server API"
         },
-        "mT5-Continuous (Syllable-Split)": {
+        "mT5-syllable": {
             "parameters": "~300 M",
             "checkpoint_size": "~1,150 MB",
             "latency": "~28.5 ms",
             "target_platform": "Cloud Server API"
         },
-        "mT5-Native-SP (Champion)": {
+        "mT5-default": {
             "parameters": "~300 M",
             "checkpoint_size": "~1,150 MB",
             "latency": "~28.5 ms",
@@ -1075,9 +1075,9 @@
                     "input_text": "မိုးနည်းအညာဒေသတွင်ရေဆင်း၄နှမ်းမျိုးကိုစိုက်ပျိုးရန်ရွေးချယ်သင့်သည်။",
                     "gold_standard": "မိုးနည်း [WEATHER] | အညာဒေသ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "မိုးနည်း [WEATHER] | အညာဒေသ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
-                        "mT5-Continuous (Word-Split)": "မိုးနည်းအညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
-                        "mT5-Continuous (Syllable-Split)": "မိုးနည်းအညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-default": "မိုးနည်းအညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-word": "မိုးနည်းအညာဒေသ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-syllable": "မိုးနည်းအညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "မိုးနည်း [WEATHER] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "မိုးနည်း [WEATHER] | အညာ [LOC] | ရေဆင်း၄ [VAR] | နှမ်း [CROP] | စိုက်ပျိုး [FARM_OP]"
                     }
@@ -1087,9 +1087,9 @@
                     "input_text": "စပါးစိုက်ပျိုးရာတွင်စမ်းပါးဖြူမျိုးစေ့ကိုစနစ်တကျစိုက်ပျိုးရန်လိုအပ်သည်။",
                     "gold_standard": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
-                        "mT5-Continuous (Word-Split)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
-                        "mT5-Continuous (Syllable-Split)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-default": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-word": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
+                        "mT5-syllable": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "စပါး [CROP] | စိုက်ပျိုး [FARM_OP] | စမ်းပါးဖြူ [VAR] | စိုက်ပျိုး [FARM_OP]"
                     }
@@ -1099,9 +1099,9 @@
                     "input_text": "ရက်၉၀စပါးသည်သက်တမ်းအတိုဆုံးဖြစ်ပါသည်။",
                     "gold_standard": "ရက်၉၀ [VAR] | စပါး [CROP]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
-                        "mT5-Continuous (Word-Split)": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
-                        "mT5-Continuous (Syllable-Split)": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
+                        "mT5-default": "ရက်၉၀ [PERIOD] | စပါး [CROP]",
+                        "mT5-word": "ရက်၉၀ [VAR] | စပါး [CROP]",
+                        "mT5-syllable": "ရက်၉၀ [VAR] | စပါး [CROP]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "ရက်၉၀ [VAR] | စပါး [CROP]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "ရက်၉၀ [VAR] | စပါး [CROP]"
                     }
@@ -1116,9 +1116,9 @@
                     "input_text": "ဂျပ်ဆမ်၂၅ကီလိုဂရမ်ကို၁ဧကလျှင်၁အိတ်နှုန်းနှင့်ပိုတက်ရှ်ကို၃ဧကလျှင်၁အိတ်နှုန်းရောစပ်ထည့်ပေးပါ။",
                     "gold_standard": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
-                        "mT5-Continuous (Word-Split)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
-                        "mT5-Continuous (Syllable-Split)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "mT5-default": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "mT5-word": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
+                        "mT5-syllable": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "ဂျပ်ဆမ် [FERT] | ၂၅ကီလိုဂရမ် [QTY] | ၁ဧက [DIST] | ၁အိတ် [COUNT] | ပိုတက်ရှ် [FERT] | ၃ဧက [DIST] | ၁အိတ် [COUNT]"
                     }
@@ -1128,9 +1128,9 @@
                     "input_text": "၂၀လီတာဝင်ဆေးဖျန်းပုံးတစ်ပုံးလျှင်၅၀စီစီထည့်၍တစ်ဧကသို့ဖျန်းပေးရမည်။",
                     "gold_standard": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
-                        "mT5-Continuous (Word-Split)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
-                        "mT5-Continuous (Syllable-Split)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "mT5-default": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "mT5-word": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
+                        "mT5-syllable": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "၂၀လီတာ [QTY] | ဆေးဖျန်းပုံး [EQUIP] | တစ်ပုံး [COUNT] | ၅၀စီစီ [QTY] | တစ်ဧက [DIST] | ဖျန်း [FARM_OP]"
                     }
@@ -1140,9 +1140,9 @@
                     "input_text": "အာမိုကုမ္ပဏီထုတ်ဂျစ်ဆန်တစ်အိတ်လျှင်၂၅ကီလိုဂရမ်ရှိပါသည်။",
                     "gold_standard": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
-                        "mT5-Continuous (Word-Split)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
-                        "mT5-Continuous (Syllable-Split)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "mT5-default": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "mT5-word": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
+                        "mT5-syllable": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "အာမို [ORG] | ဂျစ်ဆန် [FERT] | တစ်အိတ် [COUNT] | ၂၅ကီလိုဂရမ် [QTY]"
                     }
@@ -1157,9 +1157,9 @@
                     "input_text": "စပါးအပွင့်ဖူးချိန်တွင်အပူချိန်မြင့်မားပါကအပွင့်များခြောက်ကပ်တတ်ပါသည်။",
                     "gold_standard": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
-                        "mT5-Continuous (Word-Split)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
-                        "mT5-Continuous (Syllable-Split)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "mT5-default": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "mT5-word": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
+                        "mT5-syllable": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "စပါး [CROP] | အပွင့် [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "စပါး [CROP] | အပွင့်ဖူး [CROP_PART] | အပူချိန်မြင့်မား [WEATHER] | အပွင့် [CROP_PART] | ခြောက်ကပ် [SYM]"
                     }
@@ -1169,9 +1169,9 @@
                     "input_text": "စပါးအနှံများအလေးချိန်မစီးခြင်းမှာအဘယ်ကြောင့်နည်း။",
                     "gold_standard": "စပါး [CROP] | အနှံ [CROP_PART]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "စပါး [CROP] | အနှံ [CROP_PART]",
-                        "mT5-Continuous (Word-Split)": "စပါး [CROP] | အနှံ [CROP_PART]",
-                        "mT5-Continuous (Syllable-Split)": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "mT5-default": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "mT5-word": "စပါး [CROP] | အနှံ [CROP_PART]",
+                        "mT5-syllable": "စပါး [CROP] | အနှံ [CROP_PART] | အလေးချိန်မစီး [SYM]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "စပါး [CROP] | အနှံ [CROP_PART]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "စပါး [CROP] | အနှံ [CROP_PART]"
                     }
@@ -1181,9 +1181,9 @@
                     "input_text": "သံပရာကိုင်းများပေါ်တွင်ဘီလားပိုး၏ဥများကိုရှာဖွေဖယ်ရှားပေးရပါသည်။",
                     "gold_standard": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST]",
-                        "mT5-Continuous (Word-Split)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
-                        "mT5-Continuous (Syllable-Split)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
+                        "mT5-default": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
+                        "mT5-word": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
+                        "mT5-syllable": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "သံပရာ [CROP] | ကိုင်း [CROP_PART] | ဘီလားပိုး [PEST] | ဥ [CROP_PART]"
                     }
@@ -1198,9 +1198,9 @@
                     "input_text": "ဘက်တီးရီးယားကြောင့်ဖြစ်သောပင်ညှိုးရောဂါအတွက်အီးအမ်ကိုရောစပ်အသုံးပြုပါကထိရောက်မှုရှိပါသည်။",
                     "gold_standard": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
-                        "mT5-Continuous (Word-Split)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
-                        "mT5-Continuous (Syllable-Split)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "mT5-default": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "mT5-word": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
+                        "mT5-syllable": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "ဘက်တီးရီးယား [PATH] | ပင်ညှိုးရောဂါ [DIS] | အီးအမ် [FERT]"
                     }
@@ -1210,9 +1210,9 @@
                     "input_text": "ဗိုင်းရပ်စ်ကြောင့်ဖြစ်သောရွက်လိပ်ရောဂါသည်ငရုပ်ပင်တွင်ကျရောက်တတ်ပါသည်။",
                     "gold_standard": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
-                        "mT5-Continuous (Word-Split)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
-                        "mT5-Continuous (Syllable-Split)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "mT5-default": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "mT5-word": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
+                        "mT5-syllable": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "ဗိုင်းရပ်စ် [PATH] | ရွက်လိပ်ရောဂါ [DIS] | ငရုပ် [CROP]"
                     }
@@ -1222,9 +1222,9 @@
                     "input_text": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ်ကြောင့်ပိန်းပင်များတွင်မိုဇိတ်ရောဂါကျရောက်နိုင်ပါသည်။",
                     "gold_standard": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
                     "model_predictions": {
-                        "mT5-Native-SP (Champion)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
-                        "mT5-Continuous (Word-Split)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
-                        "mT5-Continuous (Syllable-Split)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "mT5-default": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "mT5-word": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
+                        "mT5-syllable": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [PATH] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
                         "BiLSTM-CNN-CRF (Word+Emb)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [DIS] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]",
                         "BiLSTM-CNN-CRF (Syllable+Emb)": "ဒါးရှီးမိုဇိတ်ဗိုင်းရပ်စ် [DIS] | ပိန်း [CROP] | မိုဇိတ်ရောဂါ [DIS]"
                     }
@@ -1233,28 +1233,7 @@
         }
     ],
     "suite9_oov_generalization": {
-        "mT5-Native-SP (Champion)": {
-            "seen_metrics": {
-                "precision": 98.73411127318191,
-                "recall": 98.76498176133403,
-                "f1": 98.74954410462148,
-                "accuracy": 0.0,
-                "gold_count": 19190,
-                "pred_count": 19196,
-                "correct_count": 18953
-            },
-            "unseen_metrics": {
-                "precision": 87.66519823788546,
-                "recall": 87.37650933040615,
-                "f1": 87.52061572292469,
-                "accuracy": 0.0,
-                "gold_count": 911,
-                "pred_count": 908,
-                "correct_count": 796
-            },
-            "oov_retention_pct": 88.62888078774303
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "seen_metrics": {
                 "precision": 95.90211794681245,
                 "recall": 94.1479937467431,
@@ -1275,26 +1254,47 @@
             },
             "oov_retention_pct": 65.55126531716017
         },
-        "mT5-Continuous (Syllable-Split)": {
+        "mT5-word": {
             "seen_metrics": {
-                "precision": 95.85035818519502,
-                "recall": 94.12714955706097,
-                "f1": 94.98093860917577,
+                "precision": 96.40371229698376,
+                "recall": 95.26836894215738,
+                "f1": 95.83267809403995,
                 "accuracy": 0.0,
                 "gold_count": 19190,
-                "pred_count": 18845,
-                "correct_count": 18063
+                "pred_count": 18964,
+                "correct_count": 18282
             },
             "unseen_metrics": {
-                "precision": 58.80626223091977,
-                "recall": 65.97145993413831,
-                "f1": 62.18313502327988,
+                "precision": 62.41206030150753,
+                "recall": 68.1668496158068,
+                "f1": 65.1626442812172,
                 "accuracy": 0.0,
                 "gold_count": 911,
-                "pred_count": 1022,
-                "correct_count": 601
+                "pred_count": 995,
+                "correct_count": 621
             },
-            "oov_retention_pct": 65.46906772436611
+            "oov_retention_pct": 67.99626763771909
+        },
+        "mT5-syllable": {
+            "seen_metrics": {
+                "precision": 95.5886246888736,
+                "recall": 94.05940594059405,
+                "f1": 94.81784991989072,
+                "accuracy": 0.0,
+                "gold_count": 19190,
+                "pred_count": 18883,
+                "correct_count": 18050
+            },
+            "unseen_metrics": {
+                "precision": 57.41106719367589,
+                "recall": 63.77607025246982,
+                "f1": 60.42641705668227,
+                "accuracy": 0.0,
+                "gold_count": 911,
+                "pred_count": 1012,
+                "correct_count": 581
+            },
+            "oov_retention_pct": 63.72894672019569
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "seen_metrics": {
@@ -1340,20 +1340,20 @@
         }
     },
     "suite10_boundary_affix_hygiene": {
-        "mT5-Native-SP (Champion)": {
-            "total_predictions": 20104,
-            "leaked_affix_spans": 0,
-            "leakage_rate_pct": 0.0
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "total_predictions": 19845,
             "leaked_affix_spans": 13,
             "leakage_rate_pct": 0.0655076845553036
         },
-        "mT5-Continuous (Syllable-Split)": {
-            "total_predictions": 19867,
+        "mT5-word": {
+            "total_predictions": 19959,
+            "leaked_affix_spans": 13,
+            "leakage_rate_pct": 0.06513352372363344
+        },
+        "mT5-syllable": {
+            "total_predictions": 19895,
             "leaked_affix_spans": 12,
-            "leakage_rate_pct": 0.06040167111290079
+            "leakage_rate_pct": 0.060316662478009556
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "total_predictions": 20084,
@@ -1367,20 +1367,20 @@
         }
     },
     "suite11_generic_umbrella_rejection": {
-        "mT5-Native-SP (Champion)": {
-            "umbrella_occurrences": 1753,
-            "false_positive_hallucinations": 113,
-            "rejection_accuracy": 93.55390758699372
-        },
-        "mT5-Continuous (Word-Split)": {
+        "mT5-default": {
             "umbrella_occurrences": 1753,
             "false_positive_hallucinations": 110,
             "rejection_accuracy": 93.72504278379921
         },
-        "mT5-Continuous (Syllable-Split)": {
+        "mT5-word": {
             "umbrella_occurrences": 1753,
-            "false_positive_hallucinations": 108,
-            "rejection_accuracy": 93.83913291500285
+            "false_positive_hallucinations": 112,
+            "rejection_accuracy": 93.61095265259554
+        },
+        "mT5-syllable": {
+            "umbrella_occurrences": 1753,
+            "false_positive_hallucinations": 105,
+            "rejection_accuracy": 94.01026811180833
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
             "umbrella_occurrences": 1753,
@@ -1393,34 +1393,954 @@
             "rejection_accuracy": 93.15459212778094
         }
     },
+    "suite12": {
+        "CROP": {
+            "mT5-default": {
+                "precision": 96.91,
+                "recall": 96.98,
+                "f1": 96.95
+            },
+            "mT5-word": {
+                "precision": 97.76,
+                "recall": 98.55,
+                "f1": 98.16
+            },
+            "mT5-syllable": {
+                "precision": 96.84,
+                "recall": 97.19,
+                "f1": 97.01
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 98.33,
+                "recall": 98.58,
+                "f1": 98.46
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 96.88,
+                "recall": 97.46,
+                "f1": 97.17
+            }
+        },
+        "CROP_PART": {
+            "mT5-default": {
+                "precision": 93.98,
+                "recall": 92.17,
+                "f1": 93.07
+            },
+            "mT5-word": {
+                "precision": 95.93,
+                "recall": 95.25,
+                "f1": 95.59
+            },
+            "mT5-syllable": {
+                "precision": 92.75,
+                "recall": 91.91,
+                "f1": 92.33
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 95.84,
+                "recall": 96.02,
+                "f1": 95.93
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 92.45,
+                "recall": 93.58,
+                "f1": 93.01
+            }
+        },
+        "VAR": {
+            "mT5-default": {
+                "precision": 83.48,
+                "recall": 78.69,
+                "f1": 81.01
+            },
+            "mT5-word": {
+                "precision": 80.43,
+                "recall": 77.46,
+                "f1": 78.91
+            },
+            "mT5-syllable": {
+                "precision": 80.26,
+                "recall": 75.0,
+                "f1": 77.54
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 88.46,
+                "recall": 84.84,
+                "f1": 86.61
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 85.71,
+                "recall": 81.15,
+                "f1": 83.37
+            }
+        },
+        "FERT": {
+            "mT5-default": {
+                "precision": 93.51,
+                "recall": 93.51,
+                "f1": 93.51
+            },
+            "mT5-word": {
+                "precision": 94.34,
+                "recall": 95.2,
+                "f1": 94.77
+            },
+            "mT5-syllable": {
+                "precision": 93.78,
+                "recall": 93.51,
+                "f1": 93.64
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 95.35,
+                "recall": 95.49,
+                "f1": 95.42
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 93.07,
+                "recall": 94.71,
+                "f1": 93.88
+            }
+        },
+        "PESTI": {
+            "mT5-default": {
+                "precision": 90.53,
+                "recall": 93.19,
+                "f1": 91.84
+            },
+            "mT5-word": {
+                "precision": 91.99,
+                "recall": 94.27,
+                "f1": 93.12
+            },
+            "mT5-syllable": {
+                "precision": 90.53,
+                "recall": 91.8,
+                "f1": 91.16
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 95.65,
+                "recall": 91.95,
+                "f1": 93.76
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 93.31,
+                "recall": 92.88,
+                "f1": 93.1
+            }
+        },
+        "FUNG": {
+            "mT5-default": {
+                "precision": 95.76,
+                "recall": 93.42,
+                "f1": 94.57
+            },
+            "mT5-word": {
+                "precision": 96.37,
+                "recall": 93.57,
+                "f1": 94.95
+            },
+            "mT5-syllable": {
+                "precision": 94.27,
+                "recall": 93.26,
+                "f1": 93.76
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 95.86,
+                "recall": 95.71,
+                "f1": 95.79
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 95.75,
+                "recall": 93.26,
+                "f1": 94.49
+            }
+        },
+        "HERB": {
+            "mT5-default": {
+                "precision": 97.58,
+                "recall": 97.58,
+                "f1": 97.58
+            },
+            "mT5-word": {
+                "precision": 95.88,
+                "recall": 98.79,
+                "f1": 97.31
+            },
+            "mT5-syllable": {
+                "precision": 94.15,
+                "recall": 97.58,
+                "f1": 95.83
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 78.92,
+                "recall": 97.58,
+                "f1": 87.26
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 95.18,
+                "recall": 95.76,
+                "f1": 95.47
+            }
+        },
+        "NUT": {
+            "mT5-default": {
+                "precision": 93.15,
+                "recall": 89.47,
+                "f1": 91.28
+            },
+            "mT5-word": {
+                "precision": 93.97,
+                "recall": 90.26,
+                "f1": 92.08
+            },
+            "mT5-syllable": {
+                "precision": 91.83,
+                "recall": 88.68,
+                "f1": 90.23
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 94.57,
+                "recall": 91.58,
+                "f1": 93.05
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 91.69,
+                "recall": 90.0,
+                "f1": 90.84
+            }
+        },
+        "DIS": {
+            "mT5-default": {
+                "precision": 96.67,
+                "recall": 94.95,
+                "f1": 95.8
+            },
+            "mT5-word": {
+                "precision": 96.53,
+                "recall": 94.95,
+                "f1": 95.74
+            },
+            "mT5-syllable": {
+                "precision": 95.56,
+                "recall": 93.86,
+                "f1": 94.7
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 97.12,
+                "recall": 96.73,
+                "f1": 96.92
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 96.13,
+                "recall": 94.95,
+                "f1": 95.54
+            }
+        },
+        "PEST": {
+            "mT5-default": {
+                "precision": 91.81,
+                "recall": 91.45,
+                "f1": 91.63
+            },
+            "mT5-word": {
+                "precision": 93.74,
+                "recall": 93.62,
+                "f1": 93.68
+            },
+            "mT5-syllable": {
+                "precision": 92.09,
+                "recall": 92.09,
+                "f1": 92.09
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 94.57,
+                "recall": 95.54,
+                "f1": 95.05
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 90.58,
+                "recall": 94.39,
+                "f1": 92.44
+            }
+        },
+        "WEED": {
+            "mT5-default": {
+                "precision": 86.0,
+                "recall": 80.12,
+                "f1": 82.96
+            },
+            "mT5-word": {
+                "precision": 92.36,
+                "recall": 82.61,
+                "f1": 87.21
+            },
+            "mT5-syllable": {
+                "precision": 85.71,
+                "recall": 78.26,
+                "f1": 81.82
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 85.9,
+                "recall": 83.23,
+                "f1": 84.54
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 84.87,
+                "recall": 80.12,
+                "f1": 82.43
+            }
+        },
+        "PATH": {
+            "mT5-default": {
+                "precision": 83.08,
+                "recall": 80.6,
+                "f1": 81.82
+            },
+            "mT5-word": {
+                "precision": 83.58,
+                "recall": 83.58,
+                "f1": 83.58
+            },
+            "mT5-syllable": {
+                "precision": 72.22,
+                "recall": 77.61,
+                "f1": 74.82
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 85.25,
+                "recall": 77.61,
+                "f1": 81.25
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 78.69,
+                "recall": 71.64,
+                "f1": 75.0
+            }
+        },
+        "SYM": {
+            "mT5-default": {
+                "precision": 88.16,
+                "recall": 82.21,
+                "f1": 85.08
+            },
+            "mT5-word": {
+                "precision": 86.89,
+                "recall": 82.36,
+                "f1": 84.57
+            },
+            "mT5-syllable": {
+                "precision": 85.44,
+                "recall": 80.98,
+                "f1": 83.15
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 88.16,
+                "recall": 84.51,
+                "f1": 86.3
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 88.65,
+                "recall": 82.67,
+                "f1": 85.56
+            }
+        },
+        "FARM_OP": {
+            "mT5-default": {
+                "precision": 97.24,
+                "recall": 96.0,
+                "f1": 96.62
+            },
+            "mT5-word": {
+                "precision": 97.58,
+                "recall": 96.85,
+                "f1": 97.22
+            },
+            "mT5-syllable": {
+                "precision": 97.22,
+                "recall": 96.03,
+                "f1": 96.62
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 97.64,
+                "recall": 97.35,
+                "f1": 97.5
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 96.44,
+                "recall": 96.93,
+                "f1": 96.68
+            }
+        },
+        "METHOD": {
+            "mT5-default": {
+                "precision": 62.9,
+                "recall": 52.0,
+                "f1": 56.93
+            },
+            "mT5-word": {
+                "precision": 68.33,
+                "recall": 54.67,
+                "f1": 60.74
+            },
+            "mT5-syllable": {
+                "precision": 62.9,
+                "recall": 52.0,
+                "f1": 56.93
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 74.03,
+                "recall": 76.0,
+                "f1": 75.0
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 72.13,
+                "recall": 58.67,
+                "f1": 64.71
+            }
+        },
+        "EQUIP": {
+            "mT5-default": {
+                "precision": 87.91,
+                "recall": 88.89,
+                "f1": 88.4
+            },
+            "mT5-word": {
+                "precision": 88.71,
+                "recall": 91.67,
+                "f1": 90.16
+            },
+            "mT5-syllable": {
+                "precision": 89.44,
+                "recall": 89.44,
+                "f1": 89.44
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 91.11,
+                "recall": 91.11,
+                "f1": 91.11
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 83.84,
+                "recall": 92.22,
+                "f1": 87.83
+            }
+        },
+        "SOIL_TYPE": {
+            "mT5-default": {
+                "precision": 97.07,
+                "recall": 95.51,
+                "f1": 96.28
+            },
+            "mT5-word": {
+                "precision": 96.78,
+                "recall": 96.47,
+                "f1": 96.63
+            },
+            "mT5-syllable": {
+                "precision": 96.77,
+                "recall": 96.15,
+                "f1": 96.46
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 96.79,
+                "recall": 96.79,
+                "f1": 96.79
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 96.81,
+                "recall": 97.12,
+                "f1": 96.96
+            }
+        },
+        "YIELD": {
+            "mT5-default": {
+                "precision": 82.86,
+                "recall": 90.62,
+                "f1": 86.57
+            },
+            "mT5-word": {
+                "precision": 86.15,
+                "recall": 87.5,
+                "f1": 86.82
+            },
+            "mT5-syllable": {
+                "precision": 82.35,
+                "recall": 87.5,
+                "f1": 84.85
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 80.3,
+                "recall": 82.81,
+                "f1": 81.54
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 79.45,
+                "recall": 90.62,
+                "f1": 84.67
+            }
+        },
+        "ABIOD": {
+            "mT5-default": {
+                "precision": 69.88,
+                "recall": 69.05,
+                "f1": 69.46
+            },
+            "mT5-word": {
+                "precision": 68.89,
+                "recall": 73.81,
+                "f1": 71.26
+            },
+            "mT5-syllable": {
+                "precision": 65.12,
+                "recall": 66.67,
+                "f1": 65.88
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 72.22,
+                "recall": 77.38,
+                "f1": 74.71
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 64.52,
+                "recall": 71.43,
+                "f1": 67.8
+            }
+        },
+        "BIOD": {
+            "mT5-default": {
+                "precision": 50.0,
+                "recall": 51.35,
+                "f1": 50.67
+            },
+            "mT5-word": {
+                "precision": 57.89,
+                "recall": 59.46,
+                "f1": 58.67
+            },
+            "mT5-syllable": {
+                "precision": 54.29,
+                "recall": 51.35,
+                "f1": 52.78
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 75.0,
+                "recall": 56.76,
+                "f1": 64.62
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 75.0,
+                "recall": 40.54,
+                "f1": 52.63
+            }
+        },
+        "QTY": {
+            "mT5-default": {
+                "precision": 96.11,
+                "recall": 94.53,
+                "f1": 95.31
+            },
+            "mT5-word": {
+                "precision": 95.42,
+                "recall": 93.98,
+                "f1": 94.69
+            },
+            "mT5-syllable": {
+                "precision": 96.1,
+                "recall": 94.39,
+                "f1": 95.24
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 96.5,
+                "recall": 94.25,
+                "f1": 95.36
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 95.96,
+                "recall": 94.25,
+                "f1": 95.1
+            }
+        },
+        "COUNT": {
+            "mT5-default": {
+                "precision": 91.65,
+                "recall": 93.17,
+                "f1": 92.41
+            },
+            "mT5-word": {
+                "precision": 92.31,
+                "recall": 95.2,
+                "f1": 93.73
+            },
+            "mT5-syllable": {
+                "precision": 91.71,
+                "recall": 93.91,
+                "f1": 92.8
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 90.47,
+                "recall": 96.31,
+                "f1": 93.3
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 91.79,
+                "recall": 94.83,
+                "f1": 93.28
+            }
+        },
+        "DIST": {
+            "mT5-default": {
+                "precision": 98.7,
+                "recall": 97.63,
+                "f1": 98.16
+            },
+            "mT5-word": {
+                "precision": 98.27,
+                "recall": 97.85,
+                "f1": 98.06
+            },
+            "mT5-syllable": {
+                "precision": 98.48,
+                "recall": 97.85,
+                "f1": 98.17
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 98.93,
+                "recall": 99.14,
+                "f1": 99.03
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 99.35,
+                "recall": 99.14,
+                "f1": 99.25
+            }
+        },
+        "TEMP": {
+            "mT5-default": {
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0
+            },
+            "mT5-word": {
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0
+            },
+            "mT5-syllable": {
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 93.94,
+                "recall": 93.94,
+                "f1": 93.94
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0
+            }
+        },
+        "PRICE": {
+            "mT5-default": {
+                "precision": 98.67,
+                "recall": 98.67,
+                "f1": 98.67
+            },
+            "mT5-word": {
+                "precision": 96.67,
+                "recall": 96.67,
+                "f1": 96.67
+            },
+            "mT5-syllable": {
+                "precision": 94.67,
+                "recall": 94.67,
+                "f1": 94.67
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 98.68,
+                "recall": 99.33,
+                "f1": 99.0
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 100.0,
+                "recall": 98.67,
+                "f1": 99.33
+            }
+        },
+        "TIME": {
+            "mT5-default": {
+                "precision": 72.0,
+                "recall": 68.75,
+                "f1": 70.34
+            },
+            "mT5-word": {
+                "precision": 75.36,
+                "recall": 72.22,
+                "f1": 73.76
+            },
+            "mT5-syllable": {
+                "precision": 72.76,
+                "recall": 67.71,
+                "f1": 70.14
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 70.14,
+                "recall": 70.14,
+                "f1": 70.14
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 68.18,
+                "recall": 67.71,
+                "f1": 67.94
+            }
+        },
+        "PERIOD": {
+            "mT5-default": {
+                "precision": 97.37,
+                "recall": 98.73,
+                "f1": 98.04
+            },
+            "mT5-word": {
+                "precision": 97.47,
+                "recall": 98.09,
+                "f1": 97.78
+            },
+            "mT5-syllable": {
+                "precision": 97.85,
+                "recall": 98.48,
+                "f1": 98.16
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 97.98,
+                "recall": 98.48,
+                "f1": 98.23
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 98.47,
+                "recall": 98.35,
+                "f1": 98.41
+            }
+        },
+        "SEASON": {
+            "mT5-default": {
+                "precision": 96.44,
+                "recall": 96.88,
+                "f1": 96.66
+            },
+            "mT5-word": {
+                "precision": 96.02,
+                "recall": 96.88,
+                "f1": 96.44
+            },
+            "mT5-syllable": {
+                "precision": 97.32,
+                "recall": 97.32,
+                "f1": 97.32
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 96.49,
+                "recall": 98.21,
+                "f1": 97.35
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 97.31,
+                "recall": 96.88,
+                "f1": 97.09
+            }
+        },
+        "WEATHER": {
+            "mT5-default": {
+                "precision": 77.95,
+                "recall": 72.04,
+                "f1": 74.88
+            },
+            "mT5-word": {
+                "precision": 82.38,
+                "recall": 75.36,
+                "f1": 78.71
+            },
+            "mT5-syllable": {
+                "precision": 76.1,
+                "recall": 73.93,
+                "f1": 75.0
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 85.24,
+                "recall": 84.83,
+                "f1": 85.04
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 73.33,
+                "recall": 78.2,
+                "f1": 75.69
+            }
+        },
+        "HUM": {
+            "mT5-default": {
+                "precision": 83.33,
+                "recall": 83.33,
+                "f1": 83.33
+            },
+            "mT5-word": {
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0
+            },
+            "mT5-syllable": {
+                "precision": 92.31,
+                "recall": 100.0,
+                "f1": 96.0
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 91.67,
+                "recall": 91.67,
+                "f1": 91.67
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 100.0,
+                "recall": 91.67,
+                "f1": 95.65
+            }
+        },
+        "LOC": {
+            "mT5-default": {
+                "precision": 80.38,
+                "recall": 75.0,
+                "f1": 77.6
+            },
+            "mT5-word": {
+                "precision": 79.47,
+                "recall": 73.59,
+                "f1": 76.42
+            },
+            "mT5-syllable": {
+                "precision": 79.48,
+                "recall": 75.0,
+                "f1": 77.17
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 81.32,
+                "recall": 78.17,
+                "f1": 79.71
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 78.75,
+                "recall": 75.7,
+                "f1": 77.2
+            }
+        },
+        "FOOD": {
+            "mT5-default": {
+                "precision": 76.47,
+                "recall": 37.14,
+                "f1": 50.0
+            },
+            "mT5-word": {
+                "precision": 76.92,
+                "recall": 57.14,
+                "f1": 65.57
+            },
+            "mT5-syllable": {
+                "precision": 88.24,
+                "recall": 42.86,
+                "f1": 57.69
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 62.5,
+                "recall": 57.14,
+                "f1": 59.7
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 45.0,
+                "recall": 51.43,
+                "f1": 48.0
+            }
+        },
+        "ORG": {
+            "mT5-default": {
+                "precision": 88.89,
+                "recall": 86.08,
+                "f1": 87.46
+            },
+            "mT5-word": {
+                "precision": 90.67,
+                "recall": 86.08,
+                "f1": 88.31
+            },
+            "mT5-syllable": {
+                "precision": 88.82,
+                "recall": 85.44,
+                "f1": 87.1
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 88.82,
+                "recall": 90.51,
+                "f1": 89.66
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 89.31,
+                "recall": 89.87,
+                "f1": 89.59
+            }
+        },
+        "PER": {
+            "mT5-default": {
+                "precision": 95.0,
+                "recall": 86.36,
+                "f1": 90.48
+            },
+            "mT5-word": {
+                "precision": 90.48,
+                "recall": 86.36,
+                "f1": 88.37
+            },
+            "mT5-syllable": {
+                "precision": 95.0,
+                "recall": 86.36,
+                "f1": 90.48
+            },
+            "BiLSTM-CNN-CRF (Word+Emb)": {
+                "precision": 66.67,
+                "recall": 81.82,
+                "f1": 73.47
+            },
+            "BiLSTM-CNN-CRF (Syllable+Emb)": {
+                "precision": 80.95,
+                "recall": 77.27,
+                "f1": 79.07
+            }
+        }
+    },
     "statistical_significance_bootstrap": {
-        "mT5-Continuous (Word-Split)": {
-            "observed_delta_f1": 4.791052882677468,
-            "ci_95_low": 4.460930681149379,
-            "ci_95_high": 5.132210344910017,
+        "mT5-word": {
+            "observed_delta_f1": -0.9207716406364129,
+            "ci_95_low": -1.2003412743916233,
+            "ci_95_high": -0.643581791084695,
             "p_value": 0.0,
             "significance": "p < 0.001 ***"
         },
-        "mT5-Continuous (Syllable-Split)": {
-            "observed_delta_f1": 4.838556123911393,
-            "ci_95_low": 4.503518815666578,
-            "ci_95_high": 5.189607835269312,
-            "p_value": 0.0,
-            "significance": "p < 0.001 ***"
+        "mT5-syllable": {
+            "observed_delta_f1": 0.2834150822097511,
+            "ci_95_low": 0.005268029627246666,
+            "ci_95_high": 0.5444889912160168,
+            "p_value": 0.024,
+            "significance": "p < 0.05 *"
         },
         "BiLSTM-CNN-CRF (Word+Emb)": {
-            "observed_delta_f1": 3.346740643616371,
-            "ci_95_low": 3.064227154882692,
-            "ci_95_high": 3.645751575679323,
+            "observed_delta_f1": -1.4443122390610976,
+            "ci_95_low": -1.7900403289168387,
+            "ci_95_high": -1.1294667989334188,
             "p_value": 0.0,
             "significance": "p < 0.001 ***"
         },
         "BiLSTM-CNN-CRF (Syllable+Emb)": {
-            "observed_delta_f1": 4.635303598874725,
-            "ci_95_low": 4.296751208666874,
-            "ci_95_high": 5.005931718696362,
-            "p_value": 0.0,
-            "significance": "p < 0.001 ***"
+            "observed_delta_f1": -0.15574928380274344,
+            "ci_95_low": -0.49308938073277275,
+            "ci_95_high": 0.14709882701243293,
+            "p_value": 0.163,
+            "significance": "Not Sig (n.s.)"
         }
     }
 }
